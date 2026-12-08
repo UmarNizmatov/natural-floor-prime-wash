@@ -4,15 +4,15 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { buildWash } from './wash.js';
-import { buildParking } from './parking.js';
+import { buildWash as build } from './wash.js';
 import { Painter, makeFloorMaterial, applyDesign } from './floor.js';
-import { WASH, PARK } from './designs.js';
+import { WASH as DESIGNS } from './designs.js';
 
 const $ = (id) => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const mobile = Q.has('mobile') || matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
 const EYE = 1.6;
+const KEY = 'wash', EMB = true;
 
 // ---------- renderer ----------
 const renderer = new T.WebGLRenderer({ antialias: mobile, powerPreference: 'high-performance', stencil: false });
@@ -81,7 +81,7 @@ const rooms = {};
 const emblems = [];
 function getRoom(key) {
   if (rooms[key]) return rooms[key];
-  const built = key === 'wash' ? buildWash(ctx) : buildParking(ctx);
+  const built = build(ctx);
   const L = built.layout, big = mobile ? 2048 : 4096;
   const ppm = Math.floor(big / Math.max(L.rect.x1 - L.rect.x0, (L.rect.z1 - L.rect.z0) * 1.4));
   const painter = new Painter(L.rect, ppm);
@@ -90,7 +90,7 @@ function getRoom(key) {
   floorMat.U.tReflect.value = reflRT.texture;
   floorMat.U.uTexMat.value = reflector.material.uniforms.textureMatrix.value;
   built.tube.bake(built.group);
-  const room = { key, ...built, painter, floorMat, designs: key === 'wash' ? WASH : PARK, design: 0, emblem: key === 'wash' ? 1 : 0, pos: null };
+  const room = { key, ...built, painter, floorMat, designs: DESIGNS, design: 0, emblem: EMB ? 1 : 0, pos: null };
   scene.add(built.group); built.group.visible = false;
   rooms[key] = room;
   return room;
@@ -106,7 +106,7 @@ function placeReflector(r) {
 function setDesign(i, recapture = true) {
   const r = room; r.design = (i + r.designs.length) % r.designs.length;
   const d = r.designs[r.design];
-  const em = r.key === 'wash' && r.emblem > 0 ? emblems[r.emblem - 1] : null;
+  const em = EMB && r.emblem > 0 ? emblems[r.emblem - 1] : null;
   applyDesign(r.floorMat, r.painter, d, r.layout, em && em.complete ? em : null);
   $('design-title').textContent = d.name;
   $('count').textContent = `${r.design + 1} / ${r.designs.length}`;
@@ -129,18 +129,18 @@ function thumbs(r) {
 }
 
 function emblemRow(r) {
-  const row = $('emblems'); row.hidden = r.key !== 'wash'; if (row.hidden) return;
+  const row = $('emblems'); row.hidden = !EMB; if (row.hidden) return;
   if (!row.dataset.ready) {
     row.dataset.ready = '1';
     const mk = (k, src, label) => { const b = document.createElement('button'); b.className = 'em'; b.title = label; b.setAttribute('aria-label', label);
       if (src) { const i = new Image(); i.src = src; i.alt = ''; b.appendChild(i); } else b.textContent = 'Без';
-      b.onclick = () => { rooms.wash.emblem = k; markEmblem(); setDesign(rooms.wash.design); }; row.querySelector('.list').appendChild(b); };
+      b.onclick = () => { room.emblem = k; markEmblem(); setDesign(room.design); }; row.querySelector('.list').appendChild(b); };
     mk(0, null, 'Без эмблемы');
     emblems.forEach((img, k) => mk(k + 1, img.src, `Эмблема ${k + 1}`));
   }
   markEmblem();
 }
-function markEmblem() { document.querySelectorAll('#emblems .em').forEach((b, k) => b.setAttribute('aria-pressed', String(k === rooms.wash.emblem))); }
+function markEmblem() { document.querySelectorAll('#emblems .em').forEach((b, k) => b.setAttribute('aria-pressed', String(k === room.emblem))); }
 
 function fillStops(r) {
   const list = $('places'); list.innerHTML = '';
@@ -149,12 +149,10 @@ function fillStops(r) {
 
 async function switchRoom(key) {
   if (room?.key === key) return;
-  $('loading').classList.remove('done'); $('load-text').textContent = key === 'wash' ? 'Готовим мойку…' : 'Готовим стоянку…';
+  $('loading').classList.remove('done'); $('load-text').textContent = 'Готовим мойку…';
   await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
   if (room) { room.pos = { p: camera.position.clone(), yaw, pitch, top: topView }; room.group.visible = false; }
   room = getRoom(key); room.group.visible = true;
-  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.room === key)));
-  $('brand-sub').textContent = key === 'wash' ? 'Мойка' : 'Стоянка';
   placeReflector(room); thumbs(room); emblemRow(room); fillStops(room);
   setDesign(room.design, false);
   if (room.pos) { camera.position.copy(room.pos.p); yaw = room.pos.yaw; pitch = room.pos.pitch; setTop(room.pos.top, true); }
@@ -178,7 +176,7 @@ function applyCam() {
 function setTop(on, instant) {
   topView = on;
   for (const o of room.hideTop) o.visible = !on;
-  if (on) { orbit.dist = room.top.dist; orbit.pitch = 62; orbit.yaw = room.key === 'wash' ? 200 : 180; }
+  if (on) { orbit.dist = room.top.dist; orbit.pitch = 62; orbit.yaw = 200; }
   else if (!instant) goStop(0);
   applyCam(); dirty();
 }
@@ -279,7 +277,6 @@ addEventListener('resize', () => {
 });
 
 // ---------- UI ----------
-document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => switchRoom(b.dataset.room)));
 $('prev').onclick = () => setDesign(room.design - 1);
 $('next').onclick = () => setDesign(room.design + 1);
 const pbtn = $('places-btn');
@@ -292,13 +289,13 @@ addEventListener('keydown', (e) => { if (e.code === 'BracketRight' || e.code ===
 if (mobile) document.body.classList.add('touch');
 
 // emblems from Codex
-fetch('emblems/list.json?v=2').then((r) => r.json()).then((list) => {
-  list.forEach((e) => { const i = new Image(); i.src = 'emblems/' + e.file; i.onload = () => { if (room?.key === 'wash' && emblems.indexOf(i) === room.emblem - 1) setDesign(room.design); }; emblems.push(i); });
-  if (room?.key === 'wash') { $('emblems').dataset.ready = ''; $('emblems').querySelector('.list').innerHTML = ''; emblemRow(room); }
+if (EMB) fetch('emblems/list.json?v=2').then((r) => r.json()).then((list) => {
+  list.forEach((e) => { const i = new Image(); i.src = 'emblems/' + e.file; i.onload = () => { if (room && emblems.indexOf(i) === room.emblem - 1) setDesign(room.design); }; emblems.push(i); });
+  if (room) { $('emblems').dataset.ready = ''; $('emblems').querySelector('.list').innerHTML = ''; emblemRow(room); }
 }).catch(() => {});
 
 $('load-progress').value = 60;
-switchRoom(Q.get('room') === 'park' ? 'park' : 'wash').then(() => {
+switchRoom(KEY).then(() => {
   if (!sessionStorage.getItem('hint')) { $('hint').hidden = false; sessionStorage.setItem('hint', '1'); setTimeout(hideHint, 9000); }
 });
 frame();
