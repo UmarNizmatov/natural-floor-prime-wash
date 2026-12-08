@@ -222,40 +222,116 @@ export function buildWash(ctx) {
   });
   inst.userData.emit = true; group.add(inst);
 
-  // ---------- equipment ----------
-  const yellow = std({ color: 0xf2d21b, roughness: 0.35 });
-  const tank = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.75, 24), yellow); tank.position.set(8.4, 0.5, 8.35); group.add(tank);
-  const funnel = new T.Mesh(new T.ConeGeometry(0.16, 0.18, 20, 1, true), yellow); funnel.position.set(8.4, 0.98, 8.35); funnel.rotation.x = Math.PI; group.add(funnel);
-  const ramp = (x, z, rot) => { const g = new T.Group(); const r = new T.Mesh(new T.BoxGeometry(0.5, 0.05, 1.3), std({ color: 0x1d1f22, roughness: 0.5, metalness: 0.4 })); r.rotation.x = -0.22; r.position.y = 0.2; g.add(r); const st = new T.Mesh(new T.BoxGeometry(0.5, 0.33, 0.06), r.material); st.position.set(0, 0.17, -0.6); g.add(st); g.position.set(x, 0, z); g.rotation.y = rot; group.add(g); };
-  ramp(1.3, 8.2, 0); ramp(11.6, 8.1, 0);
-  const shelfM = std({ color: 0xe8eaeb, roughness: 0.4, metalness: 0.3 });
-  const shelf = new T.Group();
-  for (const [x, z] of [[0, 0], [0.9, 0], [0, 0.4], [0.9, 0.4]]) { const l = new T.Mesh(new T.BoxGeometry(0.03, 1.8, 0.03), shelfM); l.position.set(x, 0.9, z); shelf.add(l); }
-  for (const y of [0.15, 0.6, 1.05, 1.5]) { const b = new T.Mesh(new T.BoxGeometry(0.93, 0.02, 0.43), shelfM); b.position.set(0.45, y, 0.2); shelf.add(b);
-    for (let i = 0; i < 4; i++) { const bottle = new T.Mesh(new T.CylinderGeometry(0.04, 0.045, 0.24, 10), std({ color: [0xd8262c, 0xf2d21b, 0x2a6fd6, 0x41b24a][(i + y * 10) % 4 | 0], roughness: 0.3 })); bottle.position.set(0.12 + i * 0.22, y + 0.13, 0.2); shelf.add(bottle); } }
-  shelf.position.set(W - 0.5, 0, 7.6); shelf.rotation.y = Math.PI / 2; group.add(shelf);
-  // wash booms on the ceiling
-  const steel = std({ color: 0xc9ced3, roughness: 0.25, metalness: 0.8 });
-  for (const [x, z, a] of [[3.6, 3.9, 0.7], [9.9, 4.1, -0.5]]) {
-    const pivot = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 0.3, 12), steel); pivot.position.set(x, H - 0.15, z); group.add(pivot);
-    const arm = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 2.2, 8), steel); arm.rotation.z = Math.PI / 2; arm.rotation.y = a; arm.position.set(x + Math.cos(a) * 1.1, H - 0.3, z - Math.sin(a) * 1.1); group.add(arm);
-    const hx = x + Math.cos(a) * 2.2, hz = z - Math.sin(a) * 2.2;
-    const curve = new T.CatmullRomCurve3([new T.Vector3(hx, H - 0.3, hz), new T.Vector3(hx + 0.1, 2.0, hz + 0.05), new T.Vector3(hx + 0.25, 0.9, hz + 0.1), new T.Vector3(hx + 0.4, 0.02, hz + 0.35)]);
-    group.add(new T.Mesh(new T.TubeGeometry(curve, 40, 0.012, 6), std({ color: 0x222426, roughness: 0.4 })));
-  }
-  const tire = new T.Mesh(new T.TorusGeometry(0.3, 0.11, 14, 32), std({ color: 0x151617, roughness: 0.8 })); tire.position.set(1.0, 0.41, 7.3); tire.rotation.y = 0.9; group.add(tire);
+  // ---------- equipment seen on the video: drive-on ramps, foam sprayer, a spare tyre ----------
+  const powder = std({ color: 0x1b1c1f, roughness: 0.38, metalness: 0.55, envMapIntensity: 0.7 });
+  const gridC = canvas(128, 256), gc = gridC.getContext('2d');
+  gc.fillStyle = '#fff'; gc.fillRect(0, 0, 128, 256); gc.clearRect(0, 0, 0, 0);
+  for (let y = 6; y < 256; y += 16) for (let x = 6; x < 128; x += 16) gc.clearRect(x, y, 10, 10);
+  const gridT = new T.CanvasTexture(gridC); gridT.wrapS = gridT.wrapT = T.RepeatWrapping; gridT.anisotropy = aniso;
+  const deckM = std({ color: 0x1b1c1f, roughness: 0.42, metalness: 0.55, alphaMap: gridT, alphaTest: 0.5, side: T.DoubleSide, envMapIntensity: 0.7 });
+  const ramp = (x, z, rot) => {
+    const g = new T.Group(), L = 1.45, Wd = 0.42, Hh = 0.36, flat = 0.42, slope = L - flat, ang = Math.atan2(Hh, slope), sl = Math.hypot(Hh, slope);
+    const d1 = new T.Mesh(new T.PlaneGeometry(Wd, sl), deckM); d1.material.alphaMap.repeat.set(2, 6);
+    d1.rotation.x = -Math.PI / 2 + ang; d1.position.set(0, Hh / 2, -slope / 2); g.add(d1);
+    const d2 = new T.Mesh(new T.PlaneGeometry(Wd, flat), deckM); d2.rotation.x = -Math.PI / 2; d2.position.set(0, Hh, -slope - flat / 2); g.add(d2);
+    for (const sx of [-1, 1]) {
+      const r1 = new T.Mesh(new T.BoxGeometry(0.025, 0.06, sl), powder); r1.position.set(sx * Wd / 2, Hh / 2 + 0.02, -slope / 2); r1.rotation.x = ang; g.add(r1);
+      const r2 = new T.Mesh(new T.BoxGeometry(0.025, 0.06, flat), powder); r2.position.set(sx * Wd / 2, Hh + 0.02, -slope - flat / 2); g.add(r2);
+      for (const zz of [-slope, -L + 0.02]) { const leg = new T.Mesh(new T.BoxGeometry(0.035, Hh, 0.035), powder); leg.position.set(sx * (Wd / 2 - 0.02), Hh / 2, zz); g.add(leg); }
+    }
+    const stop = new T.Mesh(new T.BoxGeometry(Wd + 0.03, 0.1, 0.03), powder); stop.position.set(0, Hh + 0.05, -L + 0.015); g.add(stop);
+    const foot = new T.Mesh(new T.BoxGeometry(Wd + 0.03, 0.02, 0.06), powder); foot.position.set(0, 0.01, 0); g.add(foot);
+    g.position.set(x, 0, z); g.rotation.y = rot; group.add(g);
+  };
+  ramp(1.25, 7.05, Math.PI); ramp(11.75, 7.05, Math.PI);
 
-  // ---------- outside: yard and the Prime building photo from the same video ----------
-  const yard = new T.Mesh(new T.PlaneGeometry(60, 30), new T.MeshBasicMaterial({ color: 0x8c8f8f }));
-  yard.rotation.x = -Math.PI / 2; yard.position.set(W / 2, -0.01, -15); group.add(yard);
-  const tl = new T.TextureLoader();
-  const yt = tl.load('tex/yard.jpg', () => ctx.dirty()); yt.colorSpace = T.SRGBColorSpace;
-  const yardImg = new T.Mesh(new T.PlaneGeometry(30, 30 * 0.536), new T.MeshBasicMaterial({ map: yt, toneMapped: false, fog: false }));
-  yardImg.position.set(W / 2, 30 * 0.536 / 2 - 3.4, -17); group.add(yardImg);
-  const sky = new T.Mesh(new T.PlaneGeometry(80, 30), new T.MeshBasicMaterial({ color: 0xdfe4e6, toneMapped: false })); sky.position.set(W / 2, 20, -17.1); group.add(sky);
+  // foam sprayer: yellow tank with a funnel, gauge and handle
+  const yellow = std({ color: 0xf5cf12, roughness: 0.32, envMapIntensity: 0.7 });
+  const tankPts = [[0, 0], [0.16, 0], [0.18, 0.02], [0.18, 0.62], [0.16, 0.7], [0.11, 0.75], [0.05, 0.77], [0.05, 0.8], [0.0, 0.8]].map(([r, y]) => new T.Vector2(r, y));
+  const tankG = new T.Group();
+  tankG.add(new T.Mesh(new T.LatheGeometry(tankPts, 36), yellow));
+  const fun = new T.Mesh(new T.LatheGeometry([[0.03, 0], [0.035, 0.05], [0.13, 0.17], [0.135, 0.18]].map(([r, y]) => new T.Vector2(r, y)), 32), std({ color: 0xf5cf12, roughness: 0.32, side: T.DoubleSide }));
+  fun.position.y = 0.8; tankG.add(fun);
+  const black = std({ color: 0x1a1b1d, roughness: 0.5 });
+  const gauge = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.02, 20), std({ color: 0xe9eaea, roughness: 0.3 })); gauge.rotation.x = Math.PI / 2; gauge.position.set(0.09, 0.74, 0.12); tankG.add(gauge);
+  const hcurve = new T.CatmullRomCurve3([new T.Vector3(-0.17, 0.55, 0), new T.Vector3(-0.24, 0.62, 0), new T.Vector3(-0.24, 0.7, 0), new T.Vector3(-0.15, 0.74, 0)]);
+  tankG.add(new T.Mesh(new T.TubeGeometry(hcurve, 12, 0.015, 8), black));
+  const hose = new T.CatmullRomCurve3([new T.Vector3(0.16, 0.3, 0.06), new T.Vector3(0.3, 0.05, 0.15), new T.Vector3(0.55, 0.012, 0.1), new T.Vector3(0.8, 0.012, -0.15), new T.Vector3(0.65, 0.012, -0.4), new T.Vector3(0.35, 0.012, -0.3)]);
+  tankG.add(new T.Mesh(new T.TubeGeometry(hose, 60, 0.012, 8), black));
+  tankG.position.set(8.4, 0, 8.35); group.add(tankG);
+
+  // spare tyre standing by the glass wall
+  const tyrePts = [[0.2, -0.1], [0.215, -0.112], [0.3, -0.112], [0.325, -0.1], [0.338, -0.06], [0.34, 0], [0.338, 0.06], [0.325, 0.1], [0.3, 0.112], [0.215, 0.112], [0.2, 0.1]].map(([r, y]) => new T.Vector2(r, y));
+  const treadC = canvas(512, 32), tc = treadC.getContext('2d'); tc.fillStyle = '#4a4b4e'; tc.fillRect(0, 0, 512, 32); tc.fillStyle = '#1c1d1f'; for (let i = 0; i < 512; i += 12) tc.fillRect(i, 0, 5, 32);
+  const treadT = new T.CanvasTexture(treadC); treadT.colorSpace = T.SRGBColorSpace; treadT.wrapS = T.RepeatWrapping;
+  const tyre = new T.Group();
+  tyre.add(new T.Mesh(new T.LatheGeometry(tyrePts, 48), std({ color: 0xffffff, map: treadT, roughness: 0.78, envMapIntensity: 0.6 })));
+  const rimM = std({ color: 0xc4c8cc, roughness: 0.25, metalness: 0.85, envMapIntensity: 1 });
+  const rim = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.17, 32, 1, true), rimM); tyre.add(rim);
+  const faceM = std({ color: 0xb8bcc1, roughness: 0.3, metalness: 0.85, envMapIntensity: 1.1 });
+  for (const s of [-1, 1]) {
+    const face = new T.Mesh(new T.CircleGeometry(0.2, 32), faceM); face.rotation.x = -s * Math.PI / 2; face.position.y = s * 0.04; tyre.add(face);
+    const hub = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 0.02, 20), black); hub.position.y = s * 0.05; tyre.add(hub);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const hole = new T.Mesh(new T.CircleGeometry(0.032, 16), black); hole.rotation.x = -s * Math.PI / 2; hole.position.set(Math.cos(a) * 0.125, s * 0.042, Math.sin(a) * 0.125); tyre.add(hole); }
+  }
+  tyre.rotation.set(Math.PI / 2, 0, 0.35); tyre.position.set(0.55, 0.34, 7.0); group.add(tyre);
+
+  // ---------- outside: the yard photo from the same video, wrapped on a far cylinder and blended into sky and asphalt ----------
+  const R = 24, ARC = Math.PI * 1.25, Y0 = -9, YH = 26, cx = W / 2, cz = 1.0;
+  const pano = canvas(4096, 1024), pg2 = pano.getContext('2d');
+  const panoT = new T.CanvasTexture(pano); panoT.colorSpace = T.SRGBColorSpace; panoT.wrapS = T.RepeatWrapping; panoT.repeat.x = -1; panoT.offset.x = 1;
+  const yardMat = new T.MeshBasicMaterial({ map: panoT, side: T.BackSide, toneMapped: false, fog: false });
+  const yardCyl = new T.Mesh(new T.CylinderGeometry(R, R, YH, 64, 1, true, Math.PI - ARC / 2, ARC), yardMat);
+  yardCyl.position.set(cx, Y0 + YH / 2, cz); group.add(yardCyl);
+  const nearGround = new T.Mesh(new T.CircleGeometry(R + 1, 64), new T.MeshBasicMaterial({ color: 0x9c9d9b, toneMapped: false }));
+  nearGround.rotation.x = -Math.PI / 2; nearGround.position.set(cx, -0.012, cz); group.add(nearGround);
+  const img = new Image(); img.src = 'tex/yard.jpg?v=2';
+  img.onload = () => {
+    // sample sky (top rows) and asphalt (bottom rows) so the fills match the photo
+    const sm = canvas(64, 64), sx = sm.getContext('2d'); sx.drawImage(img, 0, 0, 64, 64);
+    const avg = (y0, y1) => { const d = sx.getImageData(8, y0, 48, y1 - y0).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } const n = d.length / 4; return [r / n, g / n, b / n].map(Math.round); };
+    const skyC = avg(0, 6), grC = avg(50, 58);
+    const v = (y) => (1 - (y - Y0) / YH) * pano.height; // canvas y for world height y on the cylinder
+    const grd = pg2.createLinearGradient(0, 0, 0, pano.height);
+    grd.addColorStop(0, `rgb(${skyC.map((c) => Math.min(255, c + 8))})`); grd.addColorStop(v(1.7) / pano.height, `rgb(${skyC})`);
+    grd.addColorStop(v(1.2) / pano.height, `rgb(${grC})`); grd.addColorStop(1, `rgb(${grC.map((c) => c - 6)})`);
+    pg2.fillStyle = grd; pg2.fillRect(0, 0, pano.width, pano.height);
+    // photo: horizon about 62% down; top 15 deg above, bottom 25 deg below eye level
+    const BASE = 0.72, top = 10.5, bot = -top * (1 - BASE) / BASE; // building base of the photo sits on the ground line
+    const ph = v(bot) - v(top), pw = ph * img.width / img.height, px = (pano.width - pw) / 2 + pano.width * 0.02;
+    // a clean copy for the side tiles: no sign, car or people, so repeats do not read as copies
+    const cl = canvas(img.width, img.height), c2 = cl.getContext('2d'); c2.drawImage(img, 0, 0);
+    const sx2 = img.width / 1600, sy2 = img.height / 857, R2 = (x, y, w, h) => [x * sx2, y * sy2, w * sx2, h * sy2];
+    const wallPx = c2.getImageData(...R2(1150, 400, 40, 40)).data; let wr = 0, wg = 0, wb = 0; for (let i = 0; i < wallPx.length; i += 4) { wr += wallPx[i]; wg += wallPx[i + 1]; wb += wallPx[i + 2]; }
+    const wn = wallPx.length / 4; c2.fillStyle = `rgb(${Math.round(wr / wn)},${Math.round(wg / wn)},${Math.round(wb / wn)})`; c2.fillRect(...R2(955, 392, 135, 56));
+    c2.drawImage(img, ...R2(520, 520, 330, 337), ...R2(0, 520, 330, 337));
+    const tile = (src) => {
+      const tmp = canvas(Math.round(pw), Math.round(ph)), t2 = tmp.getContext('2d');
+      t2.drawImage(src, 0, 0, tmp.width, tmp.height);
+      t2.globalCompositeOperation = 'destination-in';
+      const fy = t2.createLinearGradient(0, 0, 0, tmp.height); fy.addColorStop(0, 'rgba(0,0,0,0)'); fy.addColorStop(0.1, '#000'); fy.addColorStop(1, '#000');
+      t2.fillStyle = fy; t2.fillRect(0, 0, tmp.width, tmp.height);
+      return tmp;
+    };
+    const main = tile(img), side = tile(cl);
+    // mirror-tile the photo across the whole arc so the yard never ends in an empty field
+    for (let k = -4; k <= 4; k++) {
+      const x = px + k * pw; if (x > pano.width || x + pw < 0) continue;
+      const t = k ? side : main;
+      pg2.save();
+      if (k % 2) { pg2.translate(x + pw, 0); pg2.scale(-1, 1); pg2.drawImage(t, 0, v(top)); } else pg2.drawImage(t, x, v(top));
+      pg2.restore();
+    }
+    panoT.needsUpdate = true;
+    nearGround.material.color.setRGB(...grC.map((c) => c / 255)).convertSRGBToLinear(); apron.material.color.copy(nearGround.material.color);
+    // the near ground fades out where the photo's own asphalt takes over
+    ctx.dirty(); ctx.onYard?.();
+  };
   const gutter = new T.Mesh(new T.PlaneGeometry(W - 0.2, 0.22), new T.MeshStandardMaterial({ map: grateT.clone(), color: 0x777777, roughness: 0.6, metalness: 0.5 }));
-  gutter.material.map.repeat.set(1, 1); gutter.material.map.wrapS = T.RepeatWrapping; gutter.material.map.rotation = Math.PI / 2; gutter.material.map.repeat.set(1, 60); gutter.material.map.needsUpdate = true;
+  gutter.material.map.wrapS = T.RepeatWrapping; gutter.material.map.rotation = Math.PI / 2; gutter.material.map.repeat.set(1, 60); gutter.material.map.needsUpdate = true;
   gutter.rotation.x = -Math.PI / 2; gutter.position.set(W / 2, 0.002, -0.9); group.add(gutter);
+  // concrete apron right outside the gates, like on the video
+  const apron = new T.Mesh(new T.PlaneGeometry(W + 6, 2.6), new T.MeshBasicMaterial({ color: 0x9c9d9b, toneMapped: false })); apron.rotation.x = -Math.PI / 2; apron.position.set(W / 2, -0.004, -1.3); group.add(apron);
 
   group.updateMatrixWorld(true);
   group.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && o.material.vertexColors && !o.geometry.attributes.color) bakeAO(o.geometry, o, ao); });
@@ -263,6 +339,8 @@ export function buildWash(ctx) {
     if (x < r || x > W - r || z > D - r || z < 0.25) return false;
     if (x > COL.x0 - r && x < COL.x1 + r && z < COL.z1 + r) return false;
     if (Math.hypot(x - 8.4, z - 8.35) < 0.25 + r) return false;
+    if (z > 5.55 && (Math.abs(x - 1.25) < 0.3 + r || Math.abs(x - 11.75) < 0.3 + r)) return false;
+    if (Math.hypot(x - 0.55, z - 7.0) < 0.4 + r) return false;
     return true;
   };
   const stops = [
