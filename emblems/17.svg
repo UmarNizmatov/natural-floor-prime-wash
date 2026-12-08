@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Чаша из капли</title>
+  <desc>Капля образует чашу P, а широкая S продолжает её диагональ.</desc>
+  <path d="M225 789V436H324V789Z" fill="#f2f1ec"/>
+  <path d="M259 145C312 211 483 308 527 395C567 474 505 564 399 575C295 586 221 513 222 434C223 333 257 240 259 145Z M322 329C341 354 421 398 436 431C456 478 410 505 370 497C321 489 304 453 309 414Z" fill="#f2f1ec"/>
+  <path d="M606 325H803L764 403H627C596 403 579 414 569 435C557 458 573 469 600 469H672C750 469 787 522 753 590L705 687C677 745 635 775 560 775H372L411 697H547C584 697 607 683 620 658L660 578C671 557 661 545 640 545H584C507 545 471 492 503 425C526 373 565 325 606 325Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M399 242 460 292M454 222 494 253" fill="none" stroke="#c9ccd0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

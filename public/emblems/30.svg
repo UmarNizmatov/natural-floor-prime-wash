@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Каскад на диффузоре</title>
+  <desc>На гоночном щите три потока воды спускаются к заднему диффузору. Композицию завершает PRIME SERVICE.</desc>
+  <path d="M211 197H789L842 347 755 678 500 831 245 678 158 347Z" fill="#f2f1ec"/>
+  <path d="M231 227H769L811 352 729 657 500 795 271 657 189 352Z" fill="#2b3c53"/>
+  <path d="M341 268H401L455 402H414ZM472 268H528L521 400H479ZM599 268H659L586 402H545Z" fill="#c9ccd0"/>
+  <path d="M286 429H714L748 474 708 550H292L252 474Z" fill="#f2f1ec"/>
+  <path d="M271 474 326 448H422L398 473H329L281 494ZM729 474 674 448H578L602 473H671L719 494Z" fill="#7d1a20"/>
+  <path d="M346 520 365 492H635L654 520Z M426 536V508H451V536Z M487 536V508H513V536Z M549 536V508H574V536Z" fill="#2b3c53"/>
+  <g transform="translate(316.08 575) scale(0.88) matrix(1 0 -0.15 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(98 0)"><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(200 0)"><path d="M0 0H22V100H0Z" fill="#f2f1ec"/></g><g transform="translate(238 0)"><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" fill="#f2f1ec"/></g><g transform="translate(358 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#f2f1ec"/></g></g>
+  <g transform="translate(372.29 681) scale(0.43) matrix(1 0 -0 1 0 0)"><g transform="translate(0 0)"><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" fill="#c9ccd0"/></g><g transform="translate(95 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#c9ccd0"/></g><g transform="translate(186 0)"><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" fill="#c9ccd0"/></g><g transform="translate(288 0)"><path d="M0 0H23L44 76 65 0H88L58 100H30Z" fill="#c9ccd0"/></g><g transform="translate(392 0)"><path d="M0 0H22V100H0Z" fill="#c9ccd0"/></g><g transform="translate(430 0)"><path d="M18 0H73V21H25L21 25V75L25 79H73V100H18L0 82V18Z" fill="#c9ccd0"/></g><g transform="translate(519 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#c9ccd0"/></g></g>
+</svg>

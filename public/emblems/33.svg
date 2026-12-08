@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Вода в сток</title>
+  <desc>Крупная дренажная решётка принимает воду, стекающую с протектора автомобильной шины.</desc>
+  <path d="M386 165H607C653 165 692 202 692 248V453L645 491H355L308 453V248C308 202 341 165 386 165Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M362 219H409L477 272V315L362 252ZM523 272 591 219H638V252L523 315ZM337 290 477 365V407L337 331ZM523 365 663 290V331L523 407Z" fill="#f2f1ec"/>
+  <path d="M482 219H518M347 452H653" fill="none" stroke="#c9ccd0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M230 560H770L901 711 770 861H230L99 711Z" fill="#f2f1ec"/>
+  <path d="M243 591H757L861 711 757 830H243L139 711Z" fill="#2b3c53"/>
+  <path d="M268 641H712L730 665H250ZM228 691H752L770 715H210ZM252 741H728L708 765H272Z" fill="#c9ccd0"/>
+  <g transform="translate(215 494) scale(0.85)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(500 534) scale(0.63)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(785 494) scale(0.85)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+</svg>

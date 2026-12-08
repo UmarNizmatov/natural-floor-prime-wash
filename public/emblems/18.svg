@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Шестигранник PS</title>
+  <desc>В шестиугольнике, похожем на торцевую головку, угловатые P и S сходятся на одной перемычке.</desc>
+  <path d="M301 166H699L889 500 699 834H301L111 500Z" fill="#f2f1ec"/>
+  <path d="M328 218H672L833 500 672 782H328L167 500Z" fill="#2b3c53"/>
+  <path d="M252 500 363 313H511L561 363V416L535 442H697L671 492H505L486 511 500 525H617L663 571V623L590 694H403L431 641H566L604 605V586L592 576H479L433 530V502H361L306 595Z M390 366 339 450H473L509 413V385L490 366Z" fill="#f2f1ec"/>
+  <path d="M338 251H428M572 749H662" fill="none" stroke="#c9ccd0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

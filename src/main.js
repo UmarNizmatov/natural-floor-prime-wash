@@ -292,7 +292,7 @@ addEventListener('keydown', (e) => { if (e.code === 'BracketRight' || e.code ===
 if (mobile) document.body.classList.add('touch');
 
 // emblems from Codex
-fetch('emblems/list.json').then((r) => r.json()).then((list) => {
+fetch('emblems/list.json?v=2').then((r) => r.json()).then((list) => {
   list.forEach((e) => { const i = new Image(); i.src = 'emblems/' + e.file; i.onload = () => { if (room?.key === 'wash' && emblems.indexOf(i) === room.emblem - 1) setDesign(room.design); }; emblems.push(i); });
   if (room?.key === 'wash') { $('emblems').dataset.ready = ''; $('emblems').querySelector('.list').innerHTML = ''; emblemRow(room); }
 }).catch(() => {});

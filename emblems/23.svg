@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Ромб из створок</title>
+  <desc>Две створки сходятся в ромб: P нанесена на синюю грань, S прорезана в белой.</desc>
+  <path d="M482 108V839L89 491Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M513 157 911 528 513 891Z M586 397H719V441H610L604 447V470L610 476H677L711 510V573L677 607H565V562H656L664 555V531L656 523H588L553 488V431Z" fill="#f2f1ec"/>
+  <path d="M275 430H405L438 462V527L405 560H324V638L275 595Z M324 478V512H388L393 507V483L388 478Z" fill="#f2f1ec"/>
+  <path d="M490 109 912 493 887 513 513 164V891L490 870Z" fill="#c9ccd0"/>
+</svg>

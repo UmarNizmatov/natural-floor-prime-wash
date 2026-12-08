@@ -19,7 +19,7 @@ export const layout = {
   name: 'wash', rect: { x0: 0, x1: W, z0: 0, z1: D }, W, D,
   bays: [{ x0: 0.7, x1: 6.0, z0: 0.5, z1: 6.55, cx: 3.35 }, { x0: 7.6, x1: 12.4, z0: 0.5, z1: 6.55, cx: 10.0 }],
   drains: DRAINS,
-  emblemSpots: [{ x: 3.35, z: 3.5, size: 2.3, rot: 0 }, { x: 10.0, z: 3.5, size: 2.3, rot: 0 }],
+  emblemSpots: [{ x: 3.35, z: 3.5, size: 2.3, rot: Math.PI }, { x: 10.0, z: 3.5, size: 2.3, rot: Math.PI }], // read from the gate
 };
 
 // ceiling LED tubes, traced from the video: straight runs plus "<" chevrons

@@ -1,4 +1,4 @@
-// 25 epoxy designs for the wash (red with a little white) and 25 for the parking (grey with white).
+// 45 epoxy designs for the wash (red with a little white) and 45 for the parking (grey with white).
 // All drawing is in metres on the room's floor plan.
 const G = '#c9ccd0';
 const RED = '#b3262f', SIG = '#c3161f', RUBY = '#9a1a22', WINE = '#6c1218', CHERRY = '#a8121c';
@@ -61,10 +61,31 @@ export const WASH = [
   { name: 'Капли воды', base: RED, draw: (p, L) => { L.bays.forEach((b) => drops(p, b.cx, 5.3, 9, 'white')); bayFrame(p, L, 0.05); } },
   { name: 'Металлик и белая рамка', base: '#8e1820', metal: { c: '#d3383f', scale: 0.55 }, draw: (p, L) => { bayFrame(p, L, 0.1); } },
   { name: 'Ёлочка вдоль лотка', base: RED, draw: (p, L) => { const d = L.drains[1]; for (let z = d.z0; z < d.z1 - 0.2; z += 0.35) { p.line([[d.x0 - 0.5, z + 0.25], [d.x0 - 0.12, z]], 0.06, 'white'); p.line([[d.x1 + 0.5, z + 0.25], [d.x1 + 0.12, z]], 0.06, 'white'); } bayFrame(p, L, 0.05); } },
-  { name: 'Пит-лейн: боксы с номерами', base: RED, draw: (p, L) => { bayFrame(p, L, 0.12); L.bays.forEach((b, i) => { p.text(`P${i + 1}`, b.cx, 0.95, 0.55, 'white'); p.line([[b.x0, 1.5], [b.x1, 1.5]], 0.06, 'white', [0.3, 0.2]); }); }, emblemShift: 0.4 },
+  { name: 'Пит-лейн: боксы с номерами', base: RED, draw: (p, L) => { bayFrame(p, L, 0.12); L.bays.forEach((b, i) => { p.text(`P${i + 1}`, b.cx, 0.95, 0.55, 'white', Math.PI); p.line([[b.x0, 1.5], [b.x1, 1.5]], 0.06, 'white', [0.3, 0.2]); }); }, emblemShift: 0.4 },
   { name: 'Белый точечный узор', base: RED, draw: (p, L) => { for (let x = 0.5; x < L.W; x += 0.5) for (let z = 0.5; z < L.D; z += 0.5) p.circle(x, z, 0.025, 'white'); } },
   { name: 'Бордо, белые гоночные полосы', base: WINE, draw: (p, L) => { racing(p, L, ['white', 'white'], 0.3, 0.14); } },
   { name: 'Контур машины, как рисунки Prime', base: CHERRY, draw: (p, L) => { L.bays.forEach((b) => carOutline(p, b)); bayFrame(p, L, 0.05); }, emblem: false },
+  // ---------- second set: 20 more ----------
+  { name: 'Клетчатая кромка боксов', base: RED, draw: (p, L) => { L.bays.forEach((b) => { for (const x of [b.x0, b.x1 - 0.3]) checker(p, x, b.z0, x + 0.3, b.z1, 0.15, 'white'); }); } },
+  { name: 'Синий круг под эмблему', base: RED, draw: (p, L) => { L.emblemSpots.forEach((s) => { p.circle(s.x, s.z, 1.62, 'navy'); p.circle(s.x, s.z, 1.62, 'white', 0.08); }); bayFrame(p, L, 0.05); } },
+  { name: 'Номера боксов у въезда', base: SIG, draw: (p, L) => { L.bays.forEach((b, i) => p.text(`0${i + 1}`, b.cx, 1.25, 1.1, 'white', Math.PI)); bayFrame(p, L, 0.08); }, emblemShift: 0.5 },
+  { name: 'Белая штриховка у стен', base: RED, draw: (p, L) => { const band = 0.45; for (const [x0, z0, x1, z1] of [[0, 0, L.W, band], [0, L.D - band, L.W, L.D], [0, 0, band, L.D], [L.W - band, 0, L.W, L.D]]) p.clip((c) => c.rect(x0, z0, x1 - x0, z1 - z0), () => { for (let t = -L.D; t < L.W + L.D; t += 0.3) p.line([[t, 0], [t + L.D, L.D]], 0.08, 'white'); }); } },
+  { name: 'Гоночная траектория', base: RED, draw: (p, L) => { L.bays.forEach((b) => { const pts = []; for (let z = b.z0 + 0.2; z <= b.z1 - 0.2; z += 0.1) pts.push([b.cx + Math.sin((z - b.z0) / (b.z1 - b.z0) * Math.PI * 1.5) * 1.3, z]); p.line(pts, 0.12, 'white', null, 'round'); }); bayFrame(p, L, 0.05); } },
+  { name: 'Поребрик F1 по краям', base: RED, draw: (p, L) => { L.bays.forEach((b) => { for (const x of [b.x0, b.x1 - 0.22]) for (let z = b.z0, i = 0; z < b.z1 - 0.01; z += 0.35, i++) p.rectF(x, z, x + 0.22, Math.min(z + 0.35, b.z1), i % 2 ? WINE : 'white'); }); } },
+  { name: 'Рамка белый, синий, белый', base: RED, draw: (p, L) => { bayFrame(p, L, 0.05); bayFrame(p, L, 0.07, 'navy', 0.05); bayFrame(p, L, 0.05, 'white', 0.12); } },
+  { name: 'Пузыри пены', base: RED, draw: (p, L) => { L.bays.forEach((b) => { for (let i = 0; i < 22; i++) { const a = i * 2.399, r = 0.15 + Math.sqrt(i) * 0.22; p.circle(b.x0 + 0.9 + Math.cos(a) * r * 1.4, b.z1 - 0.9 + Math.sin(a) * r, 0.05 + (i % 4) * 0.04, 'white', 0.035); } }); bayFrame(p, L, 0.05); } },
+  { name: 'Веер струи воды', base: RED, draw: (p, L) => { L.bays.forEach((b) => { for (let i = -5; i <= 5; i++) { const a = i * 0.11; p.line([[b.cx, b.z1 - 0.3], [b.cx + Math.sin(a) * 2.4, b.z1 - 0.3 - Math.cos(a) * 2.4]], 0.04, 'white', [0.25, 0.12]); } }); bayFrame(p, L, 0.05); } },
+  { name: 'Следы шин', base: RED, draw: (p, L) => { L.bays.forEach((b) => { for (const sx of [-0.78, 0.78]) for (let z = b.z0 + 0.2; z < b.z1 - 0.3; z += 0.22) { p.poly([[b.cx + sx - 0.11, z], [b.cx + sx + 0.11, z], [b.cx + sx + 0.06, z + 0.12], [b.cx + sx - 0.06, z + 0.12]], 'white'); } }); }, emblem: false },
+  { name: 'Белая крошка по красному', base: RED, flake: { colors: ['#f2f1ec', '#f2f1ec', '#d9dcdf', '#8f1d24'], size: 0.006, density: 0.28 }, gloss: 0.88, draw: (p, L) => { perimeter(p, L, 0.3, 0.06); } },
+  { name: 'Два оттенка красного', base: RED, base2: WINE, draw: (p, L) => { p.rectF(L.W / 2 + 0.36, 0, L.W, L.D, 'base2'); p.line([[L.W / 2 + 0.36, 0], [L.W / 2 + 0.36, L.D]], 0.08, 'white'); bayFrame(p, L, 0.05); } },
+  { name: 'Белый пит-лейн между боксами', base: RED, draw: (p, L) => { const x0 = L.bays[0].x1 + 0.15, x1 = L.bays[1].x0 - 0.15; p.rectF(x0, 0.4, x1, L.D - 0.4, 'white'); p.rectF(x0 + 0.12, 0.4, x0 + 0.2, L.D - 0.4, 'navy'); p.rectF(x1 - 0.2, 0.4, x1 - 0.12, L.D - 0.4, 'navy'); } },
+  { name: 'Белый ромб тонкой линией', base: RED, draw: (p, L) => { for (let t = -L.D; t < L.W + L.D; t += 0.9) { p.line([[t, 0], [t + L.D, L.D]], 0.015, 'white'); p.line([[t, L.D], [t + L.D, 0]], 0.015, 'white'); } } },
+  { name: 'Соты в центре боксов', base: RED, draw: (p, L) => { const r = 0.32; L.bays.forEach((b) => p.clip((c) => { c.arc(b.cx, 3.5, 2.2, 0, Math.PI * 2); }, () => { for (let q = -8; q < 9; q++) for (let k = -8; k < 9; k++) { const x = b.cx + q * r * 1.5, z = 3.5 + (k + (q % 2 ? 0.5 : 0)) * r * Math.sqrt(3); const pts = []; for (let i = 0; i <= 6; i++) pts.push([x + Math.cos(i * Math.PI / 3) * r * 0.95, z + Math.sin(i * Math.PI / 3) * r * 0.95]); p.line(pts, 0.025, 'white'); } })); bayFrame(p, L, 0.05); }, emblem: false },
+  { name: 'Стартовая решётка F1', base: RED, draw: (p, L) => { L.bays.forEach((b) => { for (const [dx, z] of [[-0.9, 1.4], [0.9, 2.6], [-0.9, 3.8], [0.9, 5.0]]) p.line([[b.cx + dx - 0.6, z + 0.25], [b.cx + dx - 0.6, z], [b.cx + dx + 0.6, z], [b.cx + dx + 0.6, z + 0.25]], 0.09, 'white'); checker(p, b.x0 + 0.2, 0.55, b.x1 - 0.2, 0.85, 0.15, 'white'); }); }, emblem: false },
+  { name: 'Вишнёвый металлик, белые уголки', base: '#7f141b', metal: { c: '#c8323a', scale: 0.8 }, draw: (p, L) => { L.bays.forEach((b) => cornerMarks(p, b, 0.8, 0.12)); } },
+  { name: 'Тройная тонкая рамка', base: RED, draw: (p, L) => { for (const i of [0, 0.14, 0.28]) bayFrame(p, L, 0.03, 'white', i); } },
+  { name: 'Точки остановки колёс', base: SIG, draw: (p, L) => { L.bays.forEach((b) => { for (const sx of [-0.8, 0.8]) for (const z of [2.0, 4.75]) p.circle(b.cx + sx, z, 0.2, 'white', 0.06); p.rectF(b.cx - 1.1, 5.4, b.cx + 1.1, 5.52, 'white'); }); bayFrame(p, L, 0.05); }, emblem: false },
+  { name: 'Красный мрамор, тонкий кант', base: '#a3222a', metal: { c: '#d65a5f', scale: 1.6, amount: 0.8 }, gloss: 0.92, draw: (p, L) => { perimeter(p, L, 0.3, 0.04); } },
 ];
 
 // ---------- parking ----------
@@ -115,4 +136,25 @@ export const PARK = [
   { name: 'Серебро, белые и красные стрелки', base: SILVER, draw: (p, L) => { stallLines(p, L, 0.12); laneArrows(p, L, '#b3262f'); centerDash(p, L, 'white', 0.08); } },
   { name: 'Серый, пунктир по осям', base: P3, draw: (p, L) => { stallLines(p, L, 0.1, 'white', { dash: [0.5, 0.3] }); centerDash(p, L); } },
   { name: 'Под шлифованный бетон', base: '#a7a39d', metal: { c: '#c2beb7', scale: 2.4, amount: 0.7 }, gloss: 0.7, micro: 0.09, draw: (p, L) => { stallLines(p, L, 0.12); } },
+  // ---------- second set: 20 more ----------
+  { name: 'Места заливкой темнее', base: P1, base2: P3, draw: (p, L) => { L.stalls.forEach((s) => p.rectF(s.x0, s.z0, s.x1, s.z1, 'base2')); stallLines(p, L, 0.12); } },
+  { name: 'Номера в кругах', base: P1, draw: (p, L) => { stallLines(p, L, 0.12); L.stalls.forEach((s, i) => { const x = (s.x0 + s.x1) / 2, z = s.dir > 0 ? s.z0 + 1.0 : s.z1 - 1.0; p.circle(x, z, 0.42, 'white', 0.06); p.text(String(i + 1), x, z, 0.42, 'white', s.dir > 0 ? 0 : Math.PI); }); } },
+  { name: 'Графит, пунктир мест', base: P5, draw: (p, L) => { stallLines(p, L, 0.1, 'white', { dash: [0.3, 0.2] }); walkway(p, L, 'white', 0.06); } },
+  { name: 'Тёмная крошка на сером', base: '#9b9fa2', flake: { colors: ['#2b2d30', '#43474c', '#f2f1ec', '#6d7176'], size: 0.008, density: 0.5 }, draw: (p, L) => { stallLines(p, L, 0.12); } },
+  { name: 'Белые колёсные упоры', base: P2, draw: (p, L) => { stallLines(p, L, 0.12); L.stalls.forEach((s) => { const z = s.dir > 0 ? s.z0 + 0.7 : s.z1 - 0.7; p.rectF(s.x0 + 0.5, z - 0.08, s.x1 - 0.5, z + 0.08, 'white'); }); } },
+  { name: 'Края проезда белым', base: P2, draw: (p, L) => { stallLines(p, L, 0.12); for (const z of [L.lane.z0 + 0.2, L.lane.z1 - 0.2]) p.line([[0.4, z], [L.W - 0.4, z]], 0.1, 'white'); } },
+  { name: 'Дорожка для пешеходов', base: P2, draw: (p, L) => { stallLines(p, L, 0.12); p.frame(0.3, L.lane.z0 - 0.0, 1.5, L.lane.z1, 0.06, 'white'); for (let z = L.lane.z0 + 0.3; z < L.lane.z1 - 0.2; z += 0.5) p.rectF(0.5, z, 1.3, z + 0.25, 'white'); } },
+  { name: 'Шашки у колонн', base: P2, draw: (p, L) => { stallLines(p, L, 0.1); L.cols.forEach(([x, z]) => checker(p, x - 0.75, z - 0.75, x + 0.75, z + 0.75, 0.25, 'white', P5)); } },
+  { name: 'Номера на проезде', base: P3, draw: (p, L) => { stallLines(p, L, 0.12); L.stalls.forEach((s, i) => p.text(String(i + 1), (s.x0 + s.x1) / 2, s.dir > 0 ? L.lane.z0 + 0.6 : L.lane.z1 - 0.6, 0.5, 'white', s.dir > 0 ? 0 : Math.PI)); } },
+  { name: 'Места через одно', base: P2, base2: P1, draw: (p, L) => { L.stalls.forEach((s, i) => { if (i % 2) p.rectF(s.x0, s.z0, s.x1, s.z1, 'base2'); }); stallLines(p, L, 0.1); } },
+  { name: 'Бетон, белая сетка 1,5 м', base: '#a9a7a2', micro: 0.07, draw: (p, L) => { for (let x = 1.5; x < L.W; x += 1.5) p.line([[x, 0], [x, L.D]], 0.02, 'white'); for (let z = 1.5; z < L.D; z += 1.5) p.line([[0, z], [L.W, z]], 0.02, 'white'); stallLines(p, L, 0.12); } },
+  { name: 'Ёлочка и зебра', base: P2, draw: (p, L) => { stallLines(p, L, 0.12); herringLane(p, L); zebra(p, L); } },
+  { name: 'Тёмный кварц, сатин', base: '#6f7378', flake: { colors: ['#9ea3a8', '#4a4e53', '#d5d8da', '#2b2d30'], size: 0.0022, density: 0.9, mix: 0.5 }, gloss: 0.6, draw: (p, L) => { stallLines(p, L, 0.12); } },
+  { name: 'Антрацит металлик', base: '#3d4146', metal: { c: '#8a9096', scale: 1.0 }, draw: (p, L) => { stallLines(p, L, 0.12); centerDash(p, L, 'white', 0.08); } },
+  { name: 'Двойная сплошная осевая', base: P2, draw: (p, L) => { stallLines(p, L, 0.12); const zc = (L.lane.z0 + L.lane.z1) / 2; for (const o of [-0.1, 0.1]) p.line([[0.8, zc + o], [L.W - 0.5, zc + o]], 0.07, 'white'); } },
+  { name: 'Тёмная кромка проезда', base: P1, draw: (p, L) => { p.rectF(0, L.lane.z0, L.W, L.lane.z0 + 0.35, P4); p.rectF(0, L.lane.z1 - 0.35, L.W, L.lane.z1, P4); stallLines(p, L, 0.12); } },
+  { name: 'Каждое место в рамке', base: P2, draw: (p, L) => { L.stalls.forEach((s) => p.frame(s.x0 + 0.1, s.z0 + 0.15, s.x1 - 0.1, s.z1 - 0.15, 0.08, 'white')); } },
+  { name: 'Стрелки разворота у въезда', base: P3, draw: (p, L) => { stallLines(p, L, 0.12); const cx = L.W - 3.5, cz = (L.lane.z0 + L.lane.z1) / 2; const pts = []; for (let a = 0.3; a < Math.PI * 1.6; a += 0.1) pts.push([cx + Math.cos(a) * 1.6, cz + Math.sin(a) * 1.6]); p.line(pts, 0.18, 'white'); const a = Math.PI * 1.6; p.poly([[cx + Math.cos(a) * 1.25, cz + Math.sin(a) * 1.25], [cx + Math.cos(a) * 1.95, cz + Math.sin(a) * 1.95], [cx + Math.cos(a + 0.35) * 1.6, cz + Math.sin(a + 0.35) * 1.6]], 'white'); } },
+  { name: 'Т-метки по углам мест', base: P2, draw: (p, L) => { for (const r of L.rows) { const zIn = r.dir > 0 ? r.z1 : r.z0; const xs = new Set(); L.stalls.filter((s) => s.dir === r.dir).forEach((s) => { xs.add(s.x0); xs.add(s.x1); }); for (const x of xs) { p.line([[x - 0.35, zIn], [x + 0.35, zIn]], 0.1, 'white'); p.line([[x, zIn], [x, zIn - r.dir * 0.6]], 0.1, 'white'); } } } },
+  { name: 'Тёплый серый, стоп-линии', base: '#b0aca6', draw: (p, L) => { stallLines(p, L, 0.12, 'white', { stop: true }); } },
 ];

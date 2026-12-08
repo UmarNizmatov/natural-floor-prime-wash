@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Рукавица в пене</title>
+  <desc>Моечная рукавица оставляет пену на переднем крыле автомобиля над надписью PRIME WASH.</desc>
+  <path d="M121 438 273 266H806L897 382 817 583 744 634H143L103 550Z" fill="#f2f1ec"/>
+  <path d="M139 518 337 438 505 440 633 388 841 381 866 418 805 570 739 604H160Z" fill="#2b3c53"/>
+  <path d="M255 604A119 119 0 0 1 493 604ZM296 604A78 78 0 0 1 452 604Z" fill="#f2f1ec"/>
+  <path d="M657 459 804 439 779 478 657 496" fill="none" stroke="#f2f1ec" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M282 393 229 351 248 321 290 328 279 295 296 260 431 183 479 200 527 291 507 342 373 417 326 416Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M288 290 419 214 448 266 317 343Z" fill="#c9ccd0"/>
+  <path d="M351 380 487 304" fill="none" stroke="#c9ccd0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="544" cy="367" r="32" fill="#f2f1ec"/>
+  <circle cx="602" cy="327" r="40" fill="none" stroke="#f2f1ec" stroke-width="17"/>
+  <circle cx="654" cy="368" r="18" fill="#c9ccd0"/>
+  <g transform="translate(268.16 665) scale(1.12) matrix(1 0 -0.19 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(98 0)"><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(200 0)"><path d="M0 0H22V100H0Z" fill="#f2f1ec"/></g><g transform="translate(238 0)"><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" fill="#f2f1ec"/></g><g transform="translate(358 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#f2f1ec"/></g></g>
+  <g transform="translate(385.86 801) scale(0.52) matrix(1 0 -0 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H22L38 72 54 13H75L91 72 107 0H129L106 100H80L64 45 49 100H23Z" fill="#f2f1ec"/></g><g transform="translate(150 0)"><path d="M0 100 29 0H59L88 100H66L60 78H28L22 100ZM34 57H54L44 19Z" fill="#f2f1ec"/></g><g transform="translate(259 0)"><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" fill="#f2f1ec"/></g><g transform="translate(359 0)"><path d="M0 0H21V38H59V0H80V100H59V60H21V100H0Z" fill="#f2f1ec"/></g></g>
+</svg>

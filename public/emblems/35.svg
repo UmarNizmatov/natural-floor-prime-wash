@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Мокрый протектор</title>
+  <desc>Двойной след протектора пересекает лужу, оставляя разрывы в водяных кольцах.</desc>
+  <path d="M105 587 179 517 329 482 470 494 633 448 807 466 908 545 929 617 850 704 716 726 592 704 411 737 232 722 120 669Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 601 207 556 341 534M163 645 245 672 375 682 483 656M625 491 793 508 867 561M668 672 711 681 822 653 875 608" fill="none" stroke="#c9ccd0" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(31 500 500)"><path d="M370 163H435L493 211V283L370 234ZM370 276 493 326V405L370 355ZM370 394 493 447V525L370 476ZM370 516 493 568V647L370 597ZM370 638 493 690V771L370 718ZM370 761 493 814V853H370Z" fill="#f2f1ec" stroke="#2b3c53" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M576 163H641V234L518 283V211ZM518 326 641 276V355L518 405ZM518 447 641 394V476L518 525ZM518 568 641 516V597L518 647ZM518 690 641 638V718L518 771ZM518 814 641 761V853H518Z" fill="#c9ccd0" stroke="#2b3c53" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="translate(181 440) scale(0.6)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(777 765) scale(0.73)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(855 755) scale(0.49)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#c9ccd0"/></g>
+</svg>

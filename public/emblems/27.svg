@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Взмах дворника</title>
+  <desc>Дворник оставляет чистый сектор среди капель на лобовом стекле над надписью PRIME WASH.</desc>
+  <path d="M239 227Q500 184 761 227L895 585Q500 644 105 585Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M497 581 281 501Q407 328 686 332L745 518Q618 558 497 581Z" fill="#f2f1ec"/>
+  <path d="M499 581 619 441M551 429 688 449" fill="none" stroke="#2b3c53" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(329 326) scale(0.75)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(439 282) scale(0.55)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#c9ccd0"/></g>
+  <g transform="translate(581 275) scale(0.57)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(660 288) scale(0.44)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#c9ccd0"/></g>
+  <g transform="translate(212 491) scale(0.73)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(785 446) scale(0.76)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#c9ccd0"/></g>
+  <g transform="translate(248.07 676) scale(1.22) matrix(1 0 -0.2 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(98 0)"><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(200 0)"><path d="M0 0H22V100H0Z" fill="#f2f1ec"/></g><g transform="translate(238 0)"><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" fill="#f2f1ec"/></g><g transform="translate(358 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#f2f1ec"/></g></g>
+  <g transform="translate(378.23 822) scale(0.54) matrix(1 0 -0 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H22L38 72 54 13H75L91 72 107 0H129L106 100H80L64 45 49 100H23Z" fill="#c9ccd0"/></g><g transform="translate(154 0)"><path d="M0 100 29 0H59L88 100H66L60 78H28L22 100ZM34 57H54L44 19Z" fill="#c9ccd0"/></g><g transform="translate(267 0)"><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" fill="#c9ccd0"/></g><g transform="translate(371 0)"><path d="M0 0H21V38H59V0H80V100H59V60H21V100H0Z" fill="#c9ccd0"/></g></g>
+  <path d="M184 849H347M653 849H816" fill="none" stroke="#f2f1ec" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
