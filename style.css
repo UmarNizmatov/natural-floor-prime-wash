@@ -7,10 +7,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top>*{pointer-events:auto}
 .brand{display:flex;flex-direction:column;line-height:1.1;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:7px 12px}
 .brand strong{font-size:14px;letter-spacing:.02em}.brand span{font-size:12px;color:var(--mut)}
-.tabs{display:flex;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:3px}
-.tabs button{border:0;background:none;padding:7px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}
-.tabs button[aria-pressed=true]{background:var(--red);color:#fff}
-.tabs button[data-room=park][aria-pressed=true]{background:#5e6368}
 .top-actions{margin-left:auto;display:flex;gap:8px}
 .pill,.select select{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:14px;font-weight:600;color:var(--txt)}
 .select select{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:600;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#aaa 50%),linear-gradient(135deg,#aaa 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
@@ -40,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .load-box{display:flex;flex-direction:column;gap:8px;align-items:center}.load-box strong{font-size:20px}.load-box span{color:var(--mut);font-size:14px}
 progress{width:200px;height:4px;appearance:none;border:0;border-radius:3px;background:rgba(255,255,255,.12)}progress::-webkit-progress-bar{background:rgba(255,255,255,.12);border-radius:3px}progress::-webkit-progress-value{background:var(--red);border-radius:3px}
 @media (max-width:640px){
-  .brand{display:none}.tabs button{padding:7px 11px}.pill{padding:8px 11px;font-size:13px}
+  .brand{padding:6px 10px}.pill{padding:8px 11px;font-size:13px}
   .panel{bottom:0;width:100%;border-radius:16px 16px 0 0;padding:14px 10px calc(10px + env(safe-area-inset-bottom))}
   .handle{display:block}.title h1{font-size:15px}.chip{width:64px;height:46px}
   body.panel-min .panel{transform:translate(-50%,calc(100% - 64px))}
