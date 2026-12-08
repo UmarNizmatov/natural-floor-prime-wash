@@ -304,12 +304,18 @@ export function buildWash(ctx) {
   BK.push(part(new T.CylinderGeometry(0.012, 0.012, 2 * tankR + 0.1, 10), 0, 0.075, 0.1, 0, 0, Math.PI / 2)); // axle
   BK.push(part(new T.CylinderGeometry(0.016, 0.016, 0.26, 12), 0, 0.96, tankR + 0.03, 0, 0, Math.PI / 2)); // handle grip
   BK.push(part(new T.CylinderGeometry(tankR - 0.01, tankR - 0.01, 0.06, 32), 0, 0.03)); // base ring
-  BK.push(part(new T.CylinderGeometry(0.03, 0.03, 0.03, 16), 0.1, tankH - 0.02, -0.07, 0.5)); // valve
   const coil = []; // hose loops lying on the floor
   for (let i = 0; i <= 90; i++) { const t = i / 90, a = t * Math.PI * 2 * 3.2; const rr = 0.26 + 0.12 * Math.sin(t * 7.0); coil.push(new T.Vector3(-0.75 + Math.cos(a) * rr + t * 0.25, 0.012, 0.15 + Math.sin(a) * rr * 0.75)); }
-  const hosePath = [new T.Vector3(0.1, tankH - 0.05, -0.12), new T.Vector3(0.22, 0.55, -0.15), new T.Vector3(0.26, 0.12, -0.2), new T.Vector3(0.1, 0.013, -0.35), ...coil.map((v) => v.clone().add(new T.Vector3(0.1, 0, -0.55)))];
+  const hosePath = [new T.Vector3(0.07, tankH + 0.06, -0.07), new T.Vector3(0.16, tankH + 0.1, -0.16), new T.Vector3(0.32, tankH - 0.05, -0.3), new T.Vector3(0.38, 0.4, -0.38), new T.Vector3(0.3, 0.05, -0.45), new T.Vector3(0.1, 0.013, -0.5), ...coil.map((v) => v.clone().add(new T.Vector3(0.1, 0, -0.55)))];
   BK.push(new T.TubeGeometry(new T.CatmullRomCurve3(hosePath), 260, 0.011, 7));
-  const tankB = solid(BK, rubber, tank.position.clone(), 0); tank.rotation.y = tankB.rotation.y = 0.5;
+  // brass outlet fitting with a pressure gauge on the top of the tank (where the hose leaves)
+  const fitM = std({ color: 0xb8bcc0, roughness: 0.25, metalness: 0.9, envMapIntensity: 1 });
+  const FT = [part(new T.CylinderGeometry(0.018, 0.022, 0.07, 16), 0.07, tankH + 0.03, -0.07), part(new T.CylinderGeometry(0.014, 0.014, 0.05, 12), 0.07, tankH + 0.06, -0.07, 0, 0, Math.PI / 2),
+    part(new T.CylinderGeometry(0.042, 0.042, 0.022, 24), -0.07, tankH + 0.05, -0.07, -(Math.PI / 2 - 0.5)), part(new T.CylinderGeometry(0.01, 0.01, 0.05, 10), -0.07, tankH + 0.02, -0.07)];
+  const fit = solid(FT, fitM, tank.position.clone());
+  const face = new T.Mesh(new T.CircleGeometry(0.036, 24), new T.MeshBasicMaterial({ color: 0xf1f1ee })); face.position.set(-0.07, tankH + 0.05 + 0.48 * 0.0125, -0.07 - 0.88 * 0.0125); face.rotation.x = Math.PI + 0.5;
+  const faceG = new T.Group(); faceG.add(face); faceG.position.copy(tank.position); group.add(faceG);
+  const tankB = solid(BK, rubber, tank.position.clone(), 0); tank.rotation.y = tankB.rotation.y = fit.rotation.y = faceG.rotation.y = 0.5;
 
   // spare tyre by the glass wall: CC0 scanned model (Poly Haven "Old Tyre", 0.6 m), scaled to a 0.66 m car tyre
   new GLTFLoader().load('models/tyre/old_tyre.gltf', (gl) => {
