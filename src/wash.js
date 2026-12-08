@@ -2,6 +2,8 @@
 // x: 0 (glass wall) .. 13 (right wall); z: 0 (open front to the yard) .. 9 (back wall); y up.
 import * as T from 'three';
 import { makeTubeLight, bakeAO, occ } from './light.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 export const W = 13, D = 9, H = 3.5;
 const COL = { x0: 6.2, x1: 7.5, z0: -0.35, z1: 0.35 }; // freestanding grey column between the two gates
@@ -127,11 +129,9 @@ export function buildWash(ctx) {
   } });
   let m = new T.Mesh(subPlane(W, H), wallMat(back)); m.position.set(W / 2, H / 2, D); m.rotation.y = Math.PI; addAO(m); group.add(m);
   // window glow (unlit) so they read as daylight
-  for (const wx of [3.2, 9.3]) { const wg = new T.Mesh(new T.PlaneGeometry(0.8, 0.58), new T.MeshBasicMaterial({ color: 0xf3f6f8 })); wg.position.set(wx, 2.41, D - 0.005); wg.rotation.y = Math.PI; wg.userData.emit = true; group.add(wg); }
   // right wall
   const right = panelWall(D, H, { after: (g) => { g.fillStyle = '#7d8388'; g.fillRect(4.12, 2.05, 0.96, 0.72); g.fillStyle = '#f4f6f6'; g.fillRect(4.2, 2.12, 0.8, 0.58); } });
   m = new T.Mesh(subPlane(D, H), wallMat(right)); m.position.set(W, H / 2, D / 2); m.rotation.y = -Math.PI / 2; addAO(m); group.add(m);
-  { const wg = new T.Mesh(new T.PlaneGeometry(0.8, 0.58), new T.MeshBasicMaterial({ color: 0xf3f6f8 })); wg.position.set(W - 0.005, 2.41, 4.6); wg.rotation.y = -Math.PI / 2; group.add(wg); }
   // left wall: panels around the glass partition and the door
   const left = panelWall(D, H, { after: (g) => {
     const m = (z) => D - z; // canvas x runs against world z on this wall
@@ -143,6 +143,40 @@ export function buildWash(ctx) {
   const lt = tex(left, aniso);
   m = new T.Mesh(subPlane(D, H), std({ map: lt, roughness: 0.42, alphaTest: 0.5, envMapIntensity: 0.25 }));
   m.position.set(0, H / 2, D / 2); m.rotation.y = Math.PI / 2; addAO(m); group.add(m);
+  // windows and the door stand out of the wall: deep frames, sills, a door leaf with casing and lever handle
+  const at = (geo, x, y, z) => { geo.translate(x, y, z); return geo.index ? geo.toNonIndexed() : geo; };
+  const winM = std({ color: 0x7f858a, roughness: 0.38, metalness: 0.25, envMapIntensity: 0.6 });
+  const dayC = canvas(64, 64), dg = dayC.getContext('2d'), dgr = dg.createLinearGradient(0, 0, 0, 64);
+  dgr.addColorStop(0, '#f7f9fa'); dgr.addColorStop(0.7, '#eef2f4'); dgr.addColorStop(1, '#d9dfe2'); dg.fillStyle = dgr; dg.fillRect(0, 0, 64, 64);
+  const dayM = new T.MeshBasicMaterial({ map: tex(dayC, aniso) });
+  const windowAt = (x, z, ry) => {
+    const g = new T.Group(), fw = 0.96, fh = 0.72, b = 0.08, dpt = 0.07;
+    const P = [
+      at(new T.BoxGeometry(fw, b, dpt), 0, fh / 2 - b / 2, dpt / 2), at(new T.BoxGeometry(fw, b, dpt), 0, -fh / 2 + b / 2, dpt / 2),
+      at(new T.BoxGeometry(b, fh - 2 * b, dpt), -fw / 2 + b / 2, 0, dpt / 2), at(new T.BoxGeometry(b, fh - 2 * b, dpt), fw / 2 - b / 2, 0, dpt / 2),
+      at(new T.BoxGeometry(fw - 2 * b + 0.02, 0.025, 0.025), 0, fh / 2 - b - 0.0125, 0.02), at(new T.BoxGeometry(fw - 2 * b + 0.02, 0.025, 0.025), 0, -fh / 2 + b + 0.0125, 0.02), // glazing beads
+      at(new T.BoxGeometry(fw + 0.1, 0.03, 0.14), 0, -fh / 2 - 0.015, 0.07), // sill
+    ];
+    const fm = new T.Mesh(mergeGeometries(P), winM); g.add(fm);
+    const gl = new T.Mesh(new T.PlaneGeometry(fw - 2 * b, fh - 2 * b), dayM); gl.position.z = 0.012; gl.userData.emit = true; g.add(gl);
+    g.position.set(x, 2.41, z); g.rotation.y = ry; group.add(g);
+  };
+  windowAt(3.2, D, Math.PI); windowAt(9.3, D, Math.PI); windowAt(W, 4.6, -Math.PI / 2);
+  {
+    const dw = DOOR.z1 - DOOR.z0, dh = DOOR.h, g = new T.Group();
+    const caseM = std({ color: 0x80858a, roughness: 0.4, metalness: 0.3, envMapIntensity: 0.6 });
+    const leafM = std({ color: 0x9ea3a8, roughness: 0.32, metalness: 0.35, envMapIntensity: 0.7 });
+    const handleM = std({ color: 0xc9ccd0, roughness: 0.22, metalness: 0.9, envMapIntensity: 1 });
+    const C = [at(new T.BoxGeometry(0.07, dh + 0.07, 0.03), -dw / 2 - 0.035, (dh + 0.07) / 2, 0.015), at(new T.BoxGeometry(0.07, dh + 0.07, 0.03), dw / 2 + 0.035, (dh + 0.07) / 2, 0.015), at(new T.BoxGeometry(dw + 0.14, 0.07, 0.03), 0, dh + 0.035, 0.015)];
+    g.add(new T.Mesh(mergeGeometries(C), caseM));
+    const leaf = new T.Mesh(new T.BoxGeometry(dw - 0.01, dh - 0.008, 0.045, 2, 10, 1), leafM); leaf.position.set(0, dh / 2, 0.0225); g.add(leaf);
+    const hx = -dw / 2 + 0.08;
+    const Hd = [at(new T.CylinderGeometry(0.026, 0.026, 0.012, 20).rotateX(Math.PI / 2), hx, 1.0, 0.051), at(new T.CylinderGeometry(0.009, 0.009, 0.05, 12).rotateX(Math.PI / 2), hx, 1.0, 0.07),
+      at(new T.BoxGeometry(0.13, 0.018, 0.02), hx + 0.06, 1.0, 0.09), at(new T.CylinderGeometry(0.018, 0.018, 0.01, 16).rotateX(Math.PI / 2), hx, 0.88, 0.05)];
+    g.add(new T.Mesh(mergeGeometries(Hd), handleM));
+    g.position.set(0, 0, (DOOR.z0 + DOOR.z1) / 2); g.rotation.y = Math.PI / 2; group.add(g);
+  }
+
   // frosted glass partition, as on the video: milky, lit from the room behind, only soft shapes show through.
   // One opaque glossy panel (no see-through room) so nothing behind it can peek through gaps.
   const fz = GLASS.z1 - GLASS.z0 + 0.12, fy = GLASS.y1 - GLASS.y0 + 0.12;
@@ -226,59 +260,63 @@ export function buildWash(ctx) {
   });
   inst.userData.emit = true; group.add(inst);
 
-  // ---------- equipment seen on the video: drive-on ramps, foam sprayer, a spare tyre ----------
-  const powder = std({ color: 0x1b1c1f, roughness: 0.38, metalness: 0.55, envMapIntensity: 0.7 });
-  const gridC = canvas(128, 256), gc = gridC.getContext('2d');
-  gc.fillStyle = '#fff'; gc.fillRect(0, 0, 128, 256); gc.clearRect(0, 0, 0, 0);
-  for (let y = 6; y < 256; y += 16) for (let x = 6; x < 128; x += 16) gc.clearRect(x, y, 10, 10);
-  const gridT = new T.CanvasTexture(gridC); gridT.wrapS = gridT.wrapT = T.RepeatWrapping; gridT.anisotropy = aniso;
-  const deckM = std({ color: 0x1b1c1f, roughness: 0.42, metalness: 0.55, alphaMap: gridT, alphaTest: 0.5, side: T.DoubleSide, envMapIntensity: 0.7 });
-  const ramp = (x, z, rot) => {
-    const g = new T.Group(), L = 1.45, Wd = 0.42, Hh = 0.36, flat = 0.42, slope = L - flat, ang = Math.atan2(Hh, slope), sl = Math.hypot(Hh, slope);
-    const d1 = new T.Mesh(new T.PlaneGeometry(Wd, sl), deckM); d1.material.alphaMap.repeat.set(2, 6);
-    d1.rotation.x = -Math.PI / 2 + ang; d1.position.set(0, Hh / 2, -slope / 2); g.add(d1);
-    const d2 = new T.Mesh(new T.PlaneGeometry(Wd, flat), deckM); d2.rotation.x = -Math.PI / 2; d2.position.set(0, Hh, -slope - flat / 2); g.add(d2);
+  // ---------- equipment seen on the video, at real sizes ----------
+  // parts of one object are merged into one mesh per material, so detail does not cost draw calls
+  const part = (geo, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => { geo.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1))); return geo; };
+  const solid = (parts, mat, pos, ry = 0) => { const g = mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p))); const m = new T.Mesh(g, mat); m.position.copy(pos); m.rotation.y = ry; group.add(m); return m; };
+  const steel = std({ color: 0x18191b, roughness: 0.45, metalness: 0.6, envMapIntensity: 0.8 });
+  const rubber = std({ color: 0x141516, roughness: 0.75, envMapIntensity: 0.4 });
+
+  // drive-on ramps (black steel ladder ramps): 1.9 m long, 0.34 m wide, 0.30 m high, flat top 0.55 m
+  const ramp = (x, zLow) => {
+    const L = 1.9, Wd = 0.34, Hh = 0.30, flat = 0.55, slope = L - flat, ang = Math.atan2(Hh, slope), sl = Math.hypot(Hh, slope), P = [];
     for (const sx of [-1, 1]) {
-      const r1 = new T.Mesh(new T.BoxGeometry(0.025, 0.06, sl), powder); r1.position.set(sx * Wd / 2, Hh / 2 + 0.02, -slope / 2); r1.rotation.x = ang; g.add(r1);
-      const r2 = new T.Mesh(new T.BoxGeometry(0.025, 0.06, flat), powder); r2.position.set(sx * Wd / 2, Hh + 0.02, -slope - flat / 2); g.add(r2);
-      for (const zz of [-slope, -L + 0.02]) { const leg = new T.Mesh(new T.BoxGeometry(0.035, Hh, 0.035), powder); leg.position.set(sx * (Wd / 2 - 0.02), Hh / 2, zz); g.add(leg); }
+      const xs = sx * (Wd / 2 - 0.006);
+      P.push(part(new T.BoxGeometry(0.012, 0.055, sl), xs, Hh / 2 - 0.015, slope / 2, -ang)); // side channel along the slope
+      P.push(part(new T.BoxGeometry(0.012, 0.055, flat), xs, Hh - 0.0275, slope + flat / 2)); // side channel on the top
+      for (const zz of [slope + 0.03, L - 0.03]) P.push(part(new T.BoxGeometry(0.03, Hh - 0.03, 0.03), sx * (Wd / 2 - 0.02), (Hh - 0.03) / 2, zz)); // legs
+      P.push(part(new T.BoxGeometry(0.02, 0.02, flat - 0.06), sx * (Wd / 2 - 0.02), 0.04, slope + flat / 2)); // bottom brace
+      P.push(part(new T.BoxGeometry(0.012, 0.012, 0.42), sx * (Wd / 2 - 0.02), Hh * 0.45, slope - 0.14, -0.62)); // diagonal strut to the slope
     }
-    const stop = new T.Mesh(new T.BoxGeometry(Wd + 0.03, 0.1, 0.03), powder); stop.position.set(0, Hh + 0.05, -L + 0.015); g.add(stop);
-    const foot = new T.Mesh(new T.BoxGeometry(Wd + 0.03, 0.02, 0.06), powder); foot.position.set(0, 0.01, 0); g.add(foot);
-    g.position.set(x, 0, z); g.rotation.y = rot; group.add(g);
+    for (let t = 0.04; t < sl - 0.02; t += 0.065) P.push(part(new T.BoxGeometry(Wd - 0.024, 0.012, 0.028), 0, Math.sin(ang) * t + 0.006, Math.cos(ang) * t, -ang)); // rungs on the slope
+    for (let t = 0.03; t < flat - 0.02; t += 0.065) P.push(part(new T.BoxGeometry(Wd - 0.024, 0.012, 0.028), 0, Hh - 0.006, slope + t));
+    P.push(part(new T.BoxGeometry(Wd, 0.07, 0.012), 0, Hh + 0.03, L - 0.006)); // wheel stop
+    for (const zz of [slope + 0.03, L - 0.03]) P.push(part(new T.BoxGeometry(Wd - 0.06, 0.02, 0.02), 0, 0.04, zz)); // cross braces
+    P.push(part(new T.BoxGeometry(Wd, 0.008, 0.05), 0, 0.004, 0.02)); // toe plate
+    solid(P, steel, new T.Vector3(x, 0, zLow));
   };
-  ramp(1.25, 7.05, Math.PI); ramp(11.75, 7.05, Math.PI);
+  ramp(1.25, D - 1.95); ramp(11.75, D - 1.95);
 
-  // foam sprayer: yellow tank with a funnel, gauge and handle
-  const yellow = std({ color: 0xf5cf12, roughness: 0.32, envMapIntensity: 0.7 });
-  const tankPts = [[0, 0], [0.16, 0], [0.18, 0.02], [0.18, 0.62], [0.16, 0.7], [0.11, 0.75], [0.05, 0.77], [0.05, 0.8], [0.0, 0.8]].map(([r, y]) => new T.Vector2(r, y));
-  const tankG = new T.Group();
-  tankG.add(new T.Mesh(new T.LatheGeometry(tankPts, 36), yellow));
-  const fun = new T.Mesh(new T.LatheGeometry([[0.03, 0], [0.035, 0.05], [0.13, 0.17], [0.135, 0.18]].map(([r, y]) => new T.Vector2(r, y)), 32), std({ color: 0xf5cf12, roughness: 0.32, side: T.DoubleSide }));
-  fun.position.y = 0.8; tankG.add(fun);
-  const black = std({ color: 0x1a1b1d, roughness: 0.5 });
-  const gauge = new T.Mesh(new T.CylinderGeometry(0.035, 0.035, 0.02, 20), std({ color: 0xe9eaea, roughness: 0.3 })); gauge.rotation.x = Math.PI / 2; gauge.position.set(0.09, 0.74, 0.12); tankG.add(gauge);
-  const hcurve = new T.CatmullRomCurve3([new T.Vector3(-0.17, 0.55, 0), new T.Vector3(-0.24, 0.62, 0), new T.Vector3(-0.24, 0.7, 0), new T.Vector3(-0.15, 0.74, 0)]);
-  tankG.add(new T.Mesh(new T.TubeGeometry(hcurve, 12, 0.015, 8), black));
-  const hose = new T.CatmullRomCurve3([new T.Vector3(0.16, 0.3, 0.06), new T.Vector3(0.3, 0.05, 0.15), new T.Vector3(0.55, 0.012, 0.1), new T.Vector3(0.8, 0.012, -0.15), new T.Vector3(0.65, 0.012, -0.4), new T.Vector3(0.35, 0.012, -0.3)]);
-  tankG.add(new T.Mesh(new T.TubeGeometry(hose, 60, 0.012, 8), black));
-  tankG.position.set(8.4, 0, 8.35); group.add(tankG);
-
-  // spare tyre standing by the glass wall
-  const tyrePts = [[0.2, -0.1], [0.215, -0.112], [0.3, -0.112], [0.325, -0.1], [0.338, -0.06], [0.34, 0], [0.338, 0.06], [0.325, 0.1], [0.3, 0.112], [0.215, 0.112], [0.2, 0.1]].map(([r, y]) => new T.Vector2(r, y));
-  const treadC = canvas(512, 32), tc = treadC.getContext('2d'); tc.fillStyle = '#4a4b4e'; tc.fillRect(0, 0, 512, 32); tc.fillStyle = '#1c1d1f'; for (let i = 0; i < 512; i += 12) tc.fillRect(i, 0, 5, 32);
-  const treadT = new T.CanvasTexture(treadC); treadT.colorSpace = T.SRGBColorSpace; treadT.wrapS = T.RepeatWrapping;
-  const tyre = new T.Group();
-  tyre.add(new T.Mesh(new T.LatheGeometry(tyrePts, 48), std({ color: 0xffffff, map: treadT, roughness: 0.78, envMapIntensity: 0.6 })));
-  const rimM = std({ color: 0xc4c8cc, roughness: 0.25, metalness: 0.85, envMapIntensity: 1 });
-  const rim = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.17, 32, 1, true), rimM); tyre.add(rim);
-  const faceM = std({ color: 0xb8bcc1, roughness: 0.3, metalness: 0.85, envMapIntensity: 1.1 });
-  for (const s of [-1, 1]) {
-    const face = new T.Mesh(new T.CircleGeometry(0.2, 32), faceM); face.rotation.x = -s * Math.PI / 2; face.position.y = s * 0.04; tyre.add(face);
-    const hub = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 0.02, 20), black); hub.position.y = s * 0.05; tyre.add(hub);
-    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const hole = new T.Mesh(new T.CircleGeometry(0.032, 16), black); hole.rotation.x = -s * Math.PI / 2; hole.position.set(Math.cos(a) * 0.125, s * 0.042, Math.sin(a) * 0.125); tyre.add(hole); }
+  // foam generator (as on the video): tall yellow tank on a two-wheel trolley, yellow funnel on top, long black hose
+  const yellow = std({ color: 0xf2cd10, roughness: 0.3, envMapIntensity: 0.75 });
+  const tankR = 0.18, tankH = 0.86;
+  const body = [[0, 0.06], [tankR - 0.01, 0.06], [tankR, 0.075], [tankR, tankH - 0.08], [tankR - 0.02, tankH - 0.03], [tankR - 0.07, tankH], [0.04, tankH + 0.01], [0, tankH + 0.01]].map(([r, y]) => new T.Vector2(r, y));
+  const TY = [part(new T.LatheGeometry(body, 40))];
+  TY.push(part(new T.LatheGeometry([[0.022, 0], [0.025, 0.05], [0.1, 0.15], [0.104, 0.16], [0.098, 0.16], [0.02, 0.055]].map(([r, y]) => new T.Vector2(r, y)), 32), 0, tankH + 0.01)); // funnel
+  TY.push(part(new T.CylinderGeometry(tankR + 0.006, tankR + 0.006, 0.02, 40), 0, tankH * 0.35)); TY.push(part(new T.CylinderGeometry(tankR + 0.006, tankR + 0.006, 0.02, 40), 0, tankH * 0.72)); // rolled ribs
+  const tank = solid(TY, yellow, new T.Vector3(8.4, 0, 8.4));
+  const BK = [];
+  for (const sx of [-1, 1]) {
+    BK.push(part(new T.CylinderGeometry(0.075, 0.075, 0.035, 24), sx * (tankR + 0.03), 0.075, 0.1, 0, 0, Math.PI / 2)); // wheels
+    BK.push(part(new T.BoxGeometry(0.022, 0.86, 0.022), sx * 0.11, 0.53, tankR + 0.03)); // trolley handle uprights
+    for (const yy of [0.3, 0.7]) BK.push(part(new T.BoxGeometry(0.018, 0.018, 0.05), sx * 0.11, yy, tankR + 0.005)); // brackets to the tank
   }
-  tyre.rotation.set(Math.PI / 2, 0, 0.35); tyre.position.set(0.55, 0.34, 7.0); group.add(tyre);
+  BK.push(part(new T.CylinderGeometry(0.012, 0.012, 2 * tankR + 0.1, 10), 0, 0.075, 0.1, 0, 0, Math.PI / 2)); // axle
+  BK.push(part(new T.CylinderGeometry(0.016, 0.016, 0.26, 12), 0, 0.96, tankR + 0.03, 0, 0, Math.PI / 2)); // handle grip
+  BK.push(part(new T.CylinderGeometry(tankR - 0.01, tankR - 0.01, 0.06, 32), 0, 0.03)); // base ring
+  BK.push(part(new T.CylinderGeometry(0.03, 0.03, 0.03, 16), 0.1, tankH - 0.02, -0.07, 0.5)); // valve
+  const coil = []; // hose loops lying on the floor
+  for (let i = 0; i <= 90; i++) { const t = i / 90, a = t * Math.PI * 2 * 3.2; const rr = 0.26 + 0.12 * Math.sin(t * 7.0); coil.push(new T.Vector3(-0.75 + Math.cos(a) * rr + t * 0.25, 0.012, 0.15 + Math.sin(a) * rr * 0.75)); }
+  const hosePath = [new T.Vector3(0.1, tankH - 0.05, -0.12), new T.Vector3(0.22, 0.55, -0.15), new T.Vector3(0.26, 0.12, -0.2), new T.Vector3(0.1, 0.013, -0.35), ...coil.map((v) => v.clone().add(new T.Vector3(0.1, 0, -0.55)))];
+  BK.push(new T.TubeGeometry(new T.CatmullRomCurve3(hosePath), 260, 0.011, 7));
+  const tankB = solid(BK, rubber, tank.position.clone(), 0); tank.rotation.y = tankB.rotation.y = 0.5;
+
+  // spare tyre by the glass wall: CC0 scanned model (Poly Haven "Old Tyre", 0.6 m), scaled to a 0.66 m car tyre
+  new GLTFLoader().load('models/tyre/old_tyre.gltf', (gl) => {
+    const t = gl.scene; t.scale.setScalar(1.1); t.position.set(0.52, 0.33, 7.0); t.rotation.y = 0.95;
+    t.traverse((o) => { if (o.isMesh) { const mm = o.material; mm.envMapIntensity = 0.5; tube.patch(mm); } });
+    group.add(t); tube.bake(t); ctx.dirty();
+  });
 
   // ---------- outside: the yard photo from the same video, wrapped on a far cylinder and blended into sky and asphalt ----------
   const R = 24, ARC = Math.PI * 1.25, Y0 = -9, YH = 26, cx = W / 2, cz = 1.0;
@@ -351,8 +389,8 @@ export function buildWash(ctx) {
   const walk = (x, z, r = 0.3) => {
     if (x < r || x > W - r || z > D - r || z < 0.25) return false;
     if (x > COL.x0 - r && x < COL.x1 + r && z < COL.z1 + r) return false;
-    if (Math.hypot(x - 8.4, z - 8.35) < 0.25 + r) return false;
-    if (z > 5.55 && (Math.abs(x - 1.25) < 0.3 + r || Math.abs(x - 11.75) < 0.3 + r)) return false;
+    if (Math.hypot(x - 8.4, z - 8.4) < 0.3 + r) return false;
+    if (z > D - 2.0 - r && (Math.abs(x - 1.25) < 0.17 + r || Math.abs(x - 11.75) < 0.17 + r)) return false;
     if (Math.hypot(x - 0.55, z - 7.0) < 0.4 + r) return false;
     return true;
   };

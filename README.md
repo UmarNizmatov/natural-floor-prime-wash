@@ -5,3 +5,5 @@
 - `npm install`, `npm run build` собирает `public/app.js`.
 - Сайт: папка `public/`, выкладывается в ветку `gh-pages`.
 - Текстуры бетона: Poly Haven (CC0), concrete_wall_008 и concrete_slab_wall.
+
+Шина: модель «Old Tyre» с Poly Haven (CC0), https://polyhaven.com/a/old_tyre
