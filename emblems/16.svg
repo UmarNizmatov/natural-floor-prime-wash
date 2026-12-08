@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Трасса через P</title>
+  <desc>S образует дорожный вираж с разметкой и проходит через разрыв в стойке P.</desc>
+  <path d="M222 806V652L320 610V806ZM222 562V191H506C630 191 702 254 702 351C702 447 630 510 506 510H320V520ZM320 279V422H500C564 422 601 397 601 351C601 305 564 279 500 279Z" fill="#f2f1ec"/>
+  <path d="M786 463H525C472 463 434 481 393 515L290 600C253 632 275 688 326 688H642C712 688 751 718 751 764S711 840 642 840H489" fill="none" stroke="#f2f1ec" stroke-width="122" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M786 463H525C472 463 434 481 393 515L290 600C253 632 275 688 326 688H642C712 688 751 718 751 764S711 840 642 840H489" fill="none" stroke="#2b3c53" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M786 463H525C472 463 434 481 393 515L290 600C253 632 275 688 326 688H642C712 688 751 718 751 764S711 840 642 840H489" fill="none" stroke="#c9ccd0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="51 40"/>
+</svg>

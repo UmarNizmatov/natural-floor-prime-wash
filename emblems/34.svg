@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Визор гонщика</title>
+  <desc>Три капли вдоль нижней кромки гоночного шлема продолжают линию мокрого визора.</desc>
+  <path d="M179 510C145 346 215 213 335 160C470 100 649 137 739 242C779 288 791 343 831 379L855 401 836 476 744 502 732 567 827 602 792 712 675 765H380L259 704Z" fill="#f2f1ec"/>
+  <path d="M226 502C199 362 251 253 360 208C477 161 624 189 695 275C731 319 741 371 789 414L779 435 693 459 676 597 763 633 748 674 667 710H390L297 663Z" fill="#2b3c53"/>
+  <path d="M332 319 656 297 718 389 703 446 481 482 384 446Z" fill="#c9ccd0" stroke="#f2f1ec" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M389 342 504 333 461 445 418 427ZM551 328 593 325 545 441 501 448Z" fill="#f2f1ec"/>
+  <path d="M382 597H537L572 568H623M403 638H609" fill="none" stroke="#f2f1ec" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(267 758) scale(0.67)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#c9ccd0"/></g>
+  <g transform="translate(343 814) scale(0.94)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(450 832) scale(0.71)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+</svg>

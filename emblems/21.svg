@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Гаечный ключ PS</title>
+  <desc>У ключа накидное кольцо образует чашу P, а изгибы открытого зева складываются в S.</desc>
+  <g transform="rotate(-35 500 500)"><path d="M92 484C92 405 153 347 237 347C307 347 365 394 378 454H570L614 408H714L739 433H817L783 477H711L682 507V530H748L779 561V595L747 627H619L572 580H259V660H180V579C128 557 92 523 92 484Z M154 476 190 416H260L304 461 290 507 244 538H191Z" fill="#f2f1ec" stroke="#2b3c53" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M638 444H713L686 474H651L635 490V520L651 536H729L752 559V583L730 605H625L603 579H714L721 571V563H637L604 530V478Z" fill="#2b3c53"/><path d="M349 522H550" fill="none" stroke="#c9ccd0" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Щёточный вал</title>
+  <desc>Два зубчатых вала обрамляют вид автомобиля сзади над надписью PRIME WASH.</desc>
+  <path d="M109 298 158 265H274L316 298V572L269 609H156L109 572ZM684 298 726 265H842L891 298V572L844 609H731L684 572Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M177 189H249V255H177ZM751 189H823V255H751Z" fill="#f2f1ec"/>
+  <path d="M129 334 213 366 296 334M129 411 213 443 296 411M129 488 213 520 296 488M704 334 787 366 871 334M704 411 787 443 871 411M704 488 787 520 871 488" fill="none" stroke="#f2f1ec" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M331 477 366 443 396 385H604L634 443 669 477V573H331Z M404 413 387 450H613L596 413Z" fill="#f2f1ec"/>
+  <path d="M352 485H423L440 513H352ZM577 485H648V513H560ZM438 536H562V556H438Z" fill="#2b3c53"/>
+  <g transform="translate(437 321) scale(0.63)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#c9ccd0"/></g>
+  <g transform="translate(500 295) scale(0.84)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(563 321) scale(0.63)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#c9ccd0"/></g>
+  <path d="M165 635H835L775 822H225Z" fill="#f2f1ec"/>
+  <g transform="translate(310.72 652) scale(0.91) matrix(1 0 -0.17 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" fill="#2b3c53"/></g><g transform="translate(98 0)"><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" fill="#2b3c53"/></g><g transform="translate(200 0)"><path d="M0 0H22V100H0Z" fill="#2b3c53"/></g><g transform="translate(238 0)"><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" fill="#2b3c53"/></g><g transform="translate(358 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#2b3c53"/></g></g>
+  <g transform="translate(409.07 766) scale(0.42) matrix(1 0 -0 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H22L38 72 54 13H75L91 72 107 0H129L106 100H80L64 45 49 100H23Z" fill="#2b3c53"/></g><g transform="translate(148 0)"><path d="M0 100 29 0H59L88 100H66L60 78H28L22 100ZM34 57H54L44 19Z" fill="#2b3c53"/></g><g transform="translate(255 0)"><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" fill="#2b3c53"/></g><g transform="translate(353 0)"><path d="M0 0H21V38H59V0H80V100H59V60H21V100H0Z" fill="#2b3c53"/></g></g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Пит-табло</title>
+  <desc>Гоночный номер 35 и контур шины с каплями вписаны в угловатое табло PRIME SERVICE.</desc>
+  <path d="M99 287H809L901 381V713H191L99 621Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 315H429V685H203L128 608Z" fill="#f2f1ec"/>
+  <path d="M163 370H263V390L239 420H251L270 439V473L248 495H163V469H234L243 460V450L235 442H192V422L213 396H163Z M292 370H391V396H319V415H370L391 435V473L369 495H292V469H356L364 461V448L357 442H292Z" fill="#2b3c53"/>
+  <path d="M171 593V566L208 544H350L387 566V593M187 594H371V637H187Z" fill="none" stroke="#2b3c53" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M223 603 241 627M268 603 286 627M313 603 331 627" fill="none" stroke="#2b3c53" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(469.635 420) scale(0.91) matrix(1 0 -0.18 1 0 0)"><g transform="translate(0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(95 0)"><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" fill="#f2f1ec"/></g><g transform="translate(194 0)"><path d="M0 0H22V100H0Z" fill="#f2f1ec"/></g><g transform="translate(229 0)"><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" fill="#f2f1ec"/></g><g transform="translate(346 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#f2f1ec"/></g></g>
+  <g transform="translate(488.84 554) scale(0.57) matrix(1 0 -0 1 0 0)"><g transform="translate(0 0)"><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" fill="#c9ccd0"/></g><g transform="translate(92 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#c9ccd0"/></g><g transform="translate(180 0)"><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" fill="#c9ccd0"/></g><g transform="translate(279 0)"><path d="M0 0H23L44 76 65 0H88L58 100H30Z" fill="#c9ccd0"/></g><g transform="translate(380 0)"><path d="M0 0H22V100H0Z" fill="#c9ccd0"/></g><g transform="translate(415 0)"><path d="M18 0H73V21H25L21 25V75L25 79H73V100H18L0 82V18Z" fill="#c9ccd0"/></g><g transform="translate(501 0)"><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" fill="#c9ccd0"/></g></g>
+  <g transform="translate(532 354) scale(0.5)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(589 347) scale(0.67)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+  <g transform="translate(650 354) scale(0.5)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+</svg>

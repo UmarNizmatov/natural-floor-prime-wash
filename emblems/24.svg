@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Прибой PS</title>
+  <desc>Чаша P закручена как гребень волны, а S под ней образована двумя встречными потоками.</desc>
+  <path d="M263 847V362C263 226 360 142 508 142C617 142 702 206 728 295C691 251 628 235 582 256C632 281 660 331 651 388C641 457 585 499 506 499H365V776Z M365 406H500C542 406 568 385 568 352C568 321 542 300 506 300C444 300 391 338 365 406Z" fill="#f2f1ec"/>
+  <path d="M714 464C671 514 606 541 524 541H479C408 541 387 624 448 657C471 669 503 671 549 671H606C642 671 662 688 662 714C662 751 624 778 565 778H434C462 815 505 840 570 840C678 840 757 777 757 698C757 624 699 584 613 584H504C575 584 693 541 714 464Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M694 211Q754 255 766 318" fill="none" stroke="#c9ccd0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(776 374) scale(0.63)"><path d="M0 -45C13 -22 30 -8 30 9A30 30 0 0 1 -30 9C-30 -8 -13 -22 0 -45Z" fill="#f2f1ec"/></g>
+</svg>
