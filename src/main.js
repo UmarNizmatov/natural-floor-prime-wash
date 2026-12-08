@@ -44,6 +44,13 @@ reflector.renderOrder = -1000; reflector.frustumCulled = false;
 const reflRT = reflector.getRenderTarget();
 reflRT.texture.generateMipmaps = true; reflRT.texture.minFilter = T.LinearMipmapLinearFilter;
 scene.add(reflector);
+// the floor samples this texture, so it must not be drawn into it (feedback loop on phones)
+const reflDraw = reflector.onBeforeRender;
+reflector.onBeforeRender = function (...a) {
+  const f = room?.floor; const was = f?.visible; if (f) f.visible = false;
+  reflDraw.apply(this, a);
+  if (f) f.visible = was;
+};
 
 // ---------- post (desktop only) ----------
 let composer = null, bloom = null;
