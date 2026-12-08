@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Переплетение</title>
+  <desc>Тёмно-синяя P проходит попеременно над и под белой S.</desc>
+  <path d="M431 208H749V296H462L425 332V391L462 428H647L757 538V675L647 785H245V696H612L655 653V565L612 521H431L325 415V314Z" fill="#f2f1ec"/>
+  <path d="M221 806V299H517C621 299 693 369 693 464C693 563 621 630 517 630H328V806ZM328 401V528H510C552 528 582 503 582 464C582 426 552 401 510 401Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M442 428H513V521H431L325 415V314L347 292H449L425 332V391Z" fill="#f2f1ec"/>
+</svg>

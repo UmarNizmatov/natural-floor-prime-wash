@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Гоночная связка</title>
+  <desc>Белые гоночные полосы со скошенными торцами складываются в P над клиновидной S.</desc>
+  <path d="M131 710 302 267H687L751 333 719 416 646 469H391L298 710H210L340 381H621L647 356H361L223 710Z" fill="#f2f1ec"/>
+  <path d="M173 710 302 377H324L195 710Z" fill="#c9ccd0"/>
+  <path d="M527 509H861L829 590H548L530 608H739L782 648 746 738 685 779H352L384 698H661L682 677H471L427 635 460 549Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Мокрый финиш</title>
+  <desc>Развевающаяся гоночная клетка заканчивается веером водяных струй над надписью PRIME WASH.</desc>
+  <path d="M230 285C265 259 300 245 335 245C370 245 405 257 440 268C475 279 510 296 545 302C580 308 615 314 650 305C690 295 730 279 770 253L724 476C684 502 644 518 604 528C569 537 534 531 499 525C464 519 429 502 394 491C359 480 324 468 289 468C254 468 219 482 184 508Z" fill="#2b3c53"/>
+  <path d="M230 285C265 259 300 245 335 245L312 356C277 356 242 370 207 396Z
+    M440 268C475 279 510 296 545 302L522 413C487 407 452 390 417 379Z
+    M650 305C690 295 730 279 770 253L747 364C707 390 667 406 627 416Z
+    M312 356C347 356 382 368 417 379L394 491C359 480 324 468 289 468Z
+    M522 413C557 419 592 425 627 416L604 528C569 537 534 531 499 525Z" fill="#f2f1ec"/>
+  <path d="M230 285C265 259 300 245 335 245C370 245 405 257 440 268C475 279 510 296 545 302C580 308 615 314 650 305C690 295 730 279 770 253L724 476C684 502 644 518 604 528C569 537 534 531 499 525C464 519 429 502 394 491C359 480 324 468 289 468C254 468 219 482 184 508Z" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M189 514C241 533 291 521 335 499M171 564C243 589 325 562 372 533M191 611C261 627 339 610 397 578" fill="none" stroke="#c9ccd0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(788 520) scale(0.48)"><path d="M0 -63C16 -33 38 -15 38 9A38 38 0 0 1 -38 9C-38 -15 -16 -33 0 -63Z" fill="#f2f1ec"/></g>
+  <g transform="translate(262.2 650) scale(1.16) matrix(1 0 -0.22 1 0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" transform="translate(0 0)" fill="#f2f1ec"/><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" transform="translate(95 0)" fill="#f2f1ec"/><path d="M0 0H22V100H0Z" transform="translate(194 0)" fill="#f2f1ec"/><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" transform="translate(229 0)" fill="#f2f1ec"/><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" transform="translate(346 0)" fill="#f2f1ec"/></g>
+  <g transform="translate(379.85 788) scale(0.54)"><path d="M0 0H22L38 72 54 13H75L91 72 107 0H129L106 100H80L64 45 49 100H23Z" transform="translate(0 0)" fill="#f2f1ec"/><path d="M0 100 29 0H59L88 100H66L60 78H28L22 100ZM34 57H54L44 19Z" transform="translate(152 0)" fill="#f2f1ec"/><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" transform="translate(263 0)" fill="#f2f1ec"/><path d="M0 0H21V38H59V0H80V100H59V60H21V100H0Z" transform="translate(365 0)" fill="#f2f1ec"/></g>
+</svg>

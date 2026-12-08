@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Шина PS</title>
+  <desc>В центре шины с крупными насечками стоит монограмма PS с общей вертикалью.</desc>
+  <circle cx="500" cy="500" r="342" fill="#2b3c53" stroke="#f2f1ec" stroke-width="25"/>
+  <circle cx="500" cy="500" r="258" fill="none" stroke="#c9ccd0" stroke-width="16"/>
+  <g transform="rotate(0 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="rotate(45 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="rotate(90 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="rotate(135 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="rotate(180 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="rotate(225 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="rotate(270 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g transform="rotate(315 500 500)"><path d="M488 184 516 223" fill="none" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M325 652V338H519L570 389V441H667V487H531L513 505V526L531 544H619L666 591V631L619 678H461V632H596L613 614V607L596 590H508L461 543V510H380V652ZM380 390V459H497L516 440V409L497 390Z" fill="#f2f1ec"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Щит команды</title>
+  <desc>P и S стоят по разные стороны диагонального шва внутри гоночного щита.</desc>
+  <path d="M210 222 500 139 790 222V489C790 641 679 760 500 854C321 760 210 641 210 489Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 514 746 294V410L277 617Q258 568 250 514Z" fill="#7d1a20"/>
+  <path d="M254 493 747 274M289 640 746 438" fill="none" stroke="#c9ccd0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(341.71 270) scale(1.69)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" transform="translate(0 0)" fill="#f2f1ec"/></g>
+  <g transform="translate(535.085 533) scale(1.77)"><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" transform="translate(0 0)" fill="#f2f1ec"/></g>
+</svg>

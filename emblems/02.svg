@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Внутри чаши</title>
+  <desc>Белая S помещена в тёмно-синюю чашу крупной P.</desc>
+  <path d="M199 812V188H574C733 188 823 278 823 405C823 534 724 615 578 615H340V812Z" fill="#f2f1ec"/>
+  <path d="M340 299H566C645 299 690 336 690 404C690 472 645 507 566 507H340Z" fill="#2b3c53"/>
+  <g transform="translate(447.28 335) scale(1.36)"><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" transform="translate(0 0)" fill="#f2f1ec"/></g>
+</svg>
