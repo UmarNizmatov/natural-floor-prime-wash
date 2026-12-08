@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Пенная полоса</title>
+  <desc>Две скошенные полосы проходят через надпись PRIME, а на изломе поднимаются пузырьки пены.</desc>
+  <path d="M117 465 165 418H606L691 323H860L821 372H715L629 465Z" fill="#f2f1ec"/>
+  <path d="M77 525 117 485H642L729 393H813L782 433H750L664 525Z" fill="#c9ccd0"/>
+  <path d="M143 551H845L761 738H154L94 673Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="594" cy="372" r="37" fill="#f2f1ec"/>
+  <circle cx="543" cy="298" r="46" fill="none" stroke="#f2f1ec" stroke-width="16"/>
+  <circle cx="651" cy="278" r="26" fill="#c9ccd0"/>
+  <g transform="translate(256 592) scale(1) matrix(1 0 -0.22 1 0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" transform="translate(0 0)" fill="#f2f1ec"/><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" transform="translate(95 0)" fill="#f2f1ec"/><path d="M0 0H22V100H0Z" transform="translate(194 0)" fill="#f2f1ec"/><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" transform="translate(229 0)" fill="#f2f1ec"/><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" transform="translate(346 0)" fill="#f2f1ec"/></g>
+  <path d="M313 760H756L729 792H286Z" fill="#f2f1ec"/>
+</svg>

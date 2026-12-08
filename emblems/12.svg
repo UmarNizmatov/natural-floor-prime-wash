@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Струя под давлением</title>
+  <desc>Пистолет мойки направляет три струи на наклонённое гоночное колесо.</desc>
+  <path d="M112 308 171 242 212 276 184 323 225 358 253 326 304 365 279 396 405 488 382 521Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M428 507 521 453M441 544H540M428 582 521 633" fill="none" stroke="#f2f1ec" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(542 416) scale(0.52)"><path d="M0 -63C16 -33 38 -15 38 9A38 38 0 0 1 -38 9C-38 -15 -16 -33 0 -63Z" fill="#c9ccd0"/></g>
+  <g transform="translate(559 667) scale(0.52)"><path d="M0 -63C16 -33 38 -15 38 9A38 38 0 0 1 -38 9C-38 -15 -16 -33 0 -63Z" fill="#c9ccd0"/></g>
+  <g transform="translate(688 535) rotate(21)">
+  <ellipse rx="136" ry="187" fill="#2b3c53" stroke="#f2f1ec" stroke-width="22"/>
+  <ellipse rx="91" ry="140" fill="none" stroke="#c9ccd0" stroke-width="15"/>
+  <path d="M0 -111V111M-61 -48 61 48M61 -48 -61 48" fill="none" stroke="#f2f1ec" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="0" cy="0" r="28" fill="#f2f1ec"/>
+  </g>
+  <path d="M183 740H691L649 833H140Z" fill="#f2f1ec"/>
+  <g transform="translate(297.36 759) scale(0.54) matrix(1 0 -0.18 1 0 0)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" transform="translate(0 0)" fill="#2b3c53"/><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" transform="translate(100 0)" fill="#2b3c53"/><path d="M0 0H22V100H0Z" transform="translate(204 0)" fill="#2b3c53"/><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" transform="translate(244 0)" fill="#2b3c53"/><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" transform="translate(366 0)" fill="#2b3c53"/></g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Диск в пене</title>
+  <desc>Колёсный диск и крупные пузырьки пены собраны на асимметричной плашке PRIME WASH.</desc>
+  <path d="M93 458 163 393H873V648L805 715H93Z" fill="#2b3c53" stroke="#f2f1ec" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="302" cy="467" r="178" fill="#2b3c53" stroke="#f2f1ec" stroke-width="26"/>
+  <circle cx="302" cy="467" r="131" fill="none" stroke="#c9ccd0" stroke-width="14"/>
+  <g transform="rotate(0 302 467)"><path d="M281 446 262 342 284 334 319 443Z" fill="#f2f1ec"/></g>
+  <g transform="rotate(72 302 467)"><path d="M281 446 262 342 284 334 319 443Z" fill="#f2f1ec"/></g>
+  <g transform="rotate(144 302 467)"><path d="M281 446 262 342 284 334 319 443Z" fill="#f2f1ec"/></g>
+  <g transform="rotate(216 302 467)"><path d="M281 446 262 342 284 334 319 443Z" fill="#f2f1ec"/></g>
+  <g transform="rotate(288 302 467)"><path d="M281 446 262 342 284 334 319 443Z" fill="#f2f1ec"/></g>
+  <circle cx="302" cy="467" r="38" fill="#f2f1ec"/>
+  <circle cx="553" cy="353" r="46" fill="#f2f1ec"/>
+  <circle cx="644" cy="296" r="60" fill="none" stroke="#f2f1ec" stroke-width="18"/>
+  <circle cx="750" cy="351" r="27" fill="#c9ccd0"/>
+  <g transform="translate(531.44 484) scale(0.72)"><path d="M0 0H66L82 16V53L66 69H22V100H0ZM22 21V48H57L61 44V25L57 21Z" transform="translate(0 0)" fill="#f2f1ec"/><path d="M0 0H66L82 16V51L66 67H61L86 100H59L35 67H22V100H0ZM22 21V46H57L61 42V25L57 21Z" transform="translate(95 0)" fill="#f2f1ec"/><path d="M0 0H22V100H0Z" transform="translate(194 0)" fill="#f2f1ec"/><path d="M0 0H24L52 49L80 0H104V100H83V33L60 76H44L21 33V100H0Z" transform="translate(229 0)" fill="#f2f1ec"/><path d="M0 0H75V21H21V39H64V60H21V79H75V100H0Z" transform="translate(346 0)" fill="#f2f1ec"/></g>
+  <g transform="translate(559.17 583) scale(0.58)"><path d="M0 0H22L38 72 54 13H75L91 72 107 0H129L106 100H80L64 45 49 100H23Z" transform="translate(0 0)" fill="#c9ccd0"/><path d="M0 100 29 0H59L88 100H66L60 78H28L22 100ZM34 57H54L44 19Z" transform="translate(146 0)" fill="#c9ccd0"/><path d="M16 0H76V21H25L21 25V35L25 39H63L79 55V84L63 100H1V79H54L58 75V64L54 60H16L0 44V16Z" transform="translate(251 0)" fill="#c9ccd0"/><path d="M0 0H21V38H59V0H80V100H59V60H21V100H0Z" transform="translate(347 0)" fill="#c9ccd0"/></g>
+</svg>

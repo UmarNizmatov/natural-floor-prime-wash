@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill-rule="evenodd">
+  <title>Единый контур</title>
+  <desc>Одна непрерывная линия образует стойку и чашу P, затем изгиб S.</desc>
+  <path d="M246 763V266H486C607 266 607 456 486 456H370C311 456 311 555 370 555H620C758 555 758 763 620 763H421" fill="none" stroke="#2b3c53" stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M246 763V266H486C607 266 607 456 486 456H370C311 456 311 555 370 555H620C758 555 758 763 620 763H421" fill="none" stroke="#f2f1ec" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
