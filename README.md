@@ -6,3 +6,5 @@
 - Сайт: папка `public/`, выкладывается в ветку `gh-pages`.
 
 Шина: модель «Old Tyre» с Poly Haven (CC0), https://polyhaven.com/a/old_tyre
+
+Natural Floor: каменный ковёр, микроцемент и эпоксидные полы. Сайт: [toshgilam.uz](https://toshgilam.uz/)
