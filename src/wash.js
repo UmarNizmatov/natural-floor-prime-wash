@@ -143,18 +143,19 @@ export function buildWash(ctx) {
   const lt = tex(left, aniso);
   m = new T.Mesh(subPlane(D, H), std({ map: lt, roughness: 0.42, alphaTest: 0.5, envMapIntensity: 0.25 }));
   m.position.set(0, H / 2, D / 2); m.rotation.y = Math.PI / 2; addAO(m); group.add(m);
-  // glass partition with a bright frosted room behind
-  const glass = new T.Mesh(new T.PlaneGeometry(GLASS.z1 - GLASS.z0, GLASS.y1 - GLASS.y0), new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, metalness: 0, transmission: 0, transparent: true, opacity: 0.18, envMapIntensity: 1.2 }));
-  glass.position.set(0.02, (GLASS.y0 + GLASS.y1) / 2, (GLASS.z0 + GLASS.z1) / 2); glass.rotation.y = Math.PI / 2; group.add(glass);
-  const behindC = canvas(512, 256), bg = behindC.getContext('2d');
-  const bgr = bg.createLinearGradient(0, 0, 0, 256); bgr.addColorStop(0, '#dfe6ea'); bgr.addColorStop(0.55, '#f2f5f6'); bgr.addColorStop(1, '#c9cfd2');
-  bg.fillStyle = bgr; bg.fillRect(0, 0, 512, 256);
-  bg.fillStyle = 'rgba(255,255,255,0.9)'; for (let i = 0; i < 6; i++) bg.fillRect(30 + i * 80, 18 + (i % 2) * 10, 50, 5);
-  bg.fillStyle = 'rgba(120,130,136,0.25)'; bg.fillRect(60, 150, 90, 70); bg.fillRect(330, 120, 40, 110);
-  const behind = new T.Mesh(new T.PlaneGeometry(GLASS.z1 - GLASS.z0 + 1, H), new T.MeshBasicMaterial({ map: tex(behindC, 4) }));
-  behind.position.set(-2.2, H / 2, (GLASS.z0 + GLASS.z1) / 2); behind.rotation.y = Math.PI / 2; group.add(behind);
-  for (const s of [-1, 1]) { const side = new T.Mesh(new T.PlaneGeometry(2.2, H), new T.MeshBasicMaterial({ color: 0xe6ebee })); side.position.set(-1.1, H / 2, (GLASS.z0 + GLASS.z1) / 2 + s * (GLASS.z1 - GLASS.z0 + 1) / 2); side.rotation.y = s > 0 ? Math.PI : 0; group.add(side); }
-  const bfloor = new T.Mesh(new T.PlaneGeometry(2.2, GLASS.z1 - GLASS.z0 + 1), new T.MeshBasicMaterial({ color: 0xb9bfc2 })); bfloor.rotation.x = -Math.PI / 2; bfloor.position.set(-1.1, 0.001, (GLASS.z0 + GLASS.z1) / 2); group.add(bfloor);
+  // frosted glass partition, as on the video: milky, lit from the room behind, only soft shapes show through.
+  // One opaque glossy panel (no see-through room) so nothing behind it can peek through gaps.
+  const fz = GLASS.z1 - GLASS.z0 + 0.12, fy = GLASS.y1 - GLASS.y0 + 0.12;
+  const lo = canvas(64, 36), lg = lo.getContext('2d');
+  const lgr = lg.createLinearGradient(0, 0, 0, 36); lgr.addColorStop(0, '#e9eef1'); lgr.addColorStop(0.45, '#f4f7f8'); lgr.addColorStop(1, '#d9dfe2');
+  lg.fillStyle = lgr; lg.fillRect(0, 0, 64, 36);
+  lg.fillStyle = '#ffffff'; for (let i = 0; i < 5; i++) lg.fillRect(4 + i * 13, 2 + (i % 2), 8, 2); // ceiling lights of the room behind
+  lg.fillStyle = 'rgba(150,160,166,0.35)'; lg.fillRect(9, 19, 10, 14); lg.fillRect(41, 15, 5, 18); lg.fillRect(50, 22, 9, 11); // furniture, blurred
+  lg.fillStyle = 'rgba(170,178,184,0.5)'; lg.fillRect(0, 31, 64, 5);
+  const fc = canvas(512, 288), fg2 = fc.getContext('2d'); fg2.imageSmoothingQuality = 'high'; fg2.drawImage(lo, 0, 0, 512, 288); // upscaling blurs it like frosted glass
+  const frostT = tex(fc, aniso);
+  const glass = new T.Mesh(new T.PlaneGeometry(fz, fy), new T.MeshStandardMaterial({ color: 0x1c1e20, emissive: 0xffffff, emissiveMap: frostT, emissiveIntensity: 0.92, roughness: 0.06, metalness: 0, envMapIntensity: 0.9 }));
+  glass.position.set(-0.005, (GLASS.y0 + GLASS.y1) / 2, (GLASS.z0 + GLASS.z1) / 2); glass.rotation.y = Math.PI / 2; group.add(glass);
   // glass frame
   const frameM = std({ color: 0x9ea3a8, roughness: 0.35, metalness: 0.5 });
   const fr = (w, h, x, y, z) => { const b = new T.Mesh(new T.BoxGeometry(0.06, h, w), frameM); b.position.set(x, y, z); group.add(b); };
@@ -204,6 +205,9 @@ export function buildWash(ctx) {
         vec3 cell = mix(vec3(0.012), vec3(0.004), depth);
         vec3 col = mix(cell, vec3(0.075, 0.078, 0.085), line);
         col = mix(col, vec3(0.11, 0.113, 0.12), main * 0.5);
+        // far away the cells get smaller than a pixel: fade to their average colour instead of shimmering
+        float fade = smoothstep(0.18, 0.45, max(fw.x, fw.y));
+        col = mix(col, vec3(0.032, 0.033, 0.036), fade);
         gl_FragColor = vec4(col, 1.0);
         #include <colorspace_fragment>
       }`,
@@ -283,7 +287,10 @@ export function buildWash(ctx) {
   const yardMat = new T.MeshBasicMaterial({ map: panoT, side: T.BackSide, toneMapped: false, fog: false });
   const yardCyl = new T.Mesh(new T.CylinderGeometry(R, R, YH, 64, 1, true, Math.PI - ARC / 2, ARC), yardMat);
   yardCyl.position.set(cx, Y0 + YH / 2, cz); group.add(yardCyl);
-  const nearGround = new T.Mesh(new T.CircleGeometry(R + 1, 64), new T.MeshBasicMaterial({ color: 0x9c9d9b, toneMapped: false }));
+  const ngC = canvas(256, 256), ng = ngC.getContext('2d'), rg = ng.createRadialGradient(128, 128, 0, 128, 128, 128);
+  rg.addColorStop(0, '#fff'); rg.addColorStop(9 / (R + 1), '#fff'); rg.addColorStop(17 / (R + 1), '#000'); rg.addColorStop(1, '#000'); // alphaMap reads the green channel
+  ng.fillStyle = rg; ng.fillRect(0, 0, 256, 256);
+  const nearGround = new T.Mesh(new T.CircleGeometry(R + 1, 64), new T.MeshBasicMaterial({ color: 0x9c9d9b, toneMapped: false, alphaMap: new T.CanvasTexture(ngC), transparent: true, depthWrite: false }));
   nearGround.rotation.x = -Math.PI / 2; nearGround.position.set(cx, -0.012, cz); group.add(nearGround);
   const img = new Image(); img.src = 'tex/yard.jpg?v=2';
   img.onload = () => {
@@ -302,9 +309,10 @@ export function buildWash(ctx) {
     // a clean copy for the side tiles: no sign, car or people, so repeats do not read as copies
     const cl = canvas(img.width, img.height), c2 = cl.getContext('2d'); c2.drawImage(img, 0, 0);
     const sx2 = img.width / 1600, sy2 = img.height / 857, R2 = (x, y, w, h) => [x * sx2, y * sy2, w * sx2, h * sy2];
+    c2.drawImage(img, ...R2(520, 520, 330, 337), ...R2(0, 520, 330, 337)); // car and people at the left edge would be cut at the tile seam
+    const noCar = canvas(img.width, img.height); noCar.getContext('2d').drawImage(cl, 0, 0);
     const wallPx = c2.getImageData(...R2(1150, 400, 40, 40)).data; let wr = 0, wg = 0, wb = 0; for (let i = 0; i < wallPx.length; i += 4) { wr += wallPx[i]; wg += wallPx[i + 1]; wb += wallPx[i + 2]; }
     const wn = wallPx.length / 4; c2.fillStyle = `rgb(${Math.round(wr / wn)},${Math.round(wg / wn)},${Math.round(wb / wn)})`; c2.fillRect(...R2(955, 392, 135, 56));
-    c2.drawImage(img, ...R2(520, 520, 330, 337), ...R2(0, 520, 330, 337));
     const tile = (src) => {
       const tmp = canvas(Math.round(pw), Math.round(ph)), t2 = tmp.getContext('2d');
       t2.drawImage(src, 0, 0, tmp.width, tmp.height);
@@ -313,7 +321,7 @@ export function buildWash(ctx) {
       t2.fillStyle = fy; t2.fillRect(0, 0, tmp.width, tmp.height);
       return tmp;
     };
-    const main = tile(img), side = tile(cl);
+    const main = tile(noCar), side = tile(cl);
     // mirror-tile the photo across the whole arc so the yard never ends in an empty field
     for (let k = -4; k <= 4; k++) {
       const x = px + k * pw; if (x > pano.width || x + pw < 0) continue;
@@ -327,8 +335,13 @@ export function buildWash(ctx) {
     // the near ground fades out where the photo's own asphalt takes over
     ctx.dirty(); ctx.onYard?.();
   };
-  const gutter = new T.Mesh(new T.PlaneGeometry(W - 0.2, 0.22), new T.MeshStandardMaterial({ map: grateT.clone(), color: 0x777777, roughness: 0.6, metalness: 0.5 }));
-  gutter.material.map.wrapS = T.RepeatWrapping; gutter.material.map.rotation = Math.PI / 2; gutter.material.map.repeat.set(1, 60); gutter.material.map.needsUpdate = true;
+  // trench drain across the entrance, as on the video: light galvanised grate with narrow dark slots
+  const gtC = canvas(256, 64), g3 = gtC.getContext('2d');
+  g3.fillStyle = '#b4b7b9'; g3.fillRect(0, 0, 256, 64);
+  g3.fillStyle = '#3a3c3e'; for (let x = 4; x < 256; x += 16) g3.fillRect(x, 9, 7, 46);
+  g3.fillStyle = '#8c8f91'; g3.fillRect(0, 0, 256, 4); g3.fillRect(0, 60, 256, 4);
+  const gT = new T.CanvasTexture(gtC); gT.colorSpace = T.SRGBColorSpace; gT.wrapS = T.RepeatWrapping; gT.anisotropy = aniso; gT.repeat.set((W - 0.2) / 0.8, 1);
+  const gutter = new T.Mesh(new T.PlaneGeometry(W - 0.2, 0.26), new T.MeshBasicMaterial({ map: gT, toneMapped: false, color: 0xd8d8d8 }));
   gutter.rotation.x = -Math.PI / 2; gutter.position.set(W / 2, 0.002, -0.9); group.add(gutter);
   // concrete apron right outside the gates, like on the video
   const apron = new T.Mesh(new T.PlaneGeometry(W + 6, 2.6), new T.MeshBasicMaterial({ color: 0x9c9d9b, toneMapped: false })); apron.rotation.x = -Math.PI / 2; apron.position.set(W / 2, -0.004, -1.3); group.add(apron);

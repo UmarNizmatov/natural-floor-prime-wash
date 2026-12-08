@@ -37,7 +37,7 @@ const ctx = { mobile, aniso, dirty };
 
 // ---------- planar reflection (shared) ----------
 const reflector = new Reflector(new T.PlaneGeometry(1, 1), {
-  textureWidth: Math.round(innerWidth * (mobile ? 0.4 : 0.7)), textureHeight: Math.round(innerHeight * (mobile ? 0.4 : 0.7)), clipBias: 0.003, multisample: 0,
+  textureWidth: Math.round(innerWidth * (mobile ? 0.75 : 0.7)), textureHeight: Math.round(innerHeight * (mobile ? 0.75 : 0.7)), clipBias: 0.003, multisample: 0,
 });
 reflector.rotation.x = -Math.PI / 2; reflector.material.colorWrite = false; reflector.material.depthWrite = false;
 reflector.renderOrder = -1000; reflector.frustumCulled = false;
@@ -89,6 +89,7 @@ function getRoom(key) {
   built.floor.material = floorMat.mat;
   floorMat.U.tReflect.value = reflRT.texture;
   floorMat.U.uTexMat.value = reflector.material.uniforms.textureMatrix.value;
+  built.tube.bake(built.group);
   const room = { key, ...built, painter, floorMat, designs: key === 'wash' ? WASH : PARK, design: 0, emblem: key === 'wash' ? 1 : 0, pos: null };
   scene.add(built.group); built.group.visible = false;
   rooms[key] = room;
@@ -142,8 +143,8 @@ function emblemRow(r) {
 function markEmblem() { document.querySelectorAll('#emblems .em').forEach((b, k) => b.setAttribute('aria-pressed', String(k === rooms.wash.emblem))); }
 
 function fillStops(r) {
-  const sel = $('places'); sel.innerHTML = '<option value="" hidden selected>Точки</option>';
-  r.stops.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = s.name; sel.appendChild(o); });
+  const list = $('places'); list.innerHTML = '';
+  r.stops.forEach((s, i) => { const b = document.createElement('button'); b.role = 'menuitem'; b.textContent = s.name; b.onclick = () => { closeMenu(); goStop(i); }; list.appendChild(b); });
 }
 
 async function switchRoom(key) {
@@ -175,7 +176,7 @@ function applyCam() {
   } else camera.rotation.set(T.MathUtils.degToRad(pitch), T.MathUtils.degToRad(yaw) + Math.PI, 0);
 }
 function setTop(on, instant) {
-  topView = on; $('view').textContent = on ? 'Пройтись' : 'Сверху';
+  topView = on;
   for (const o of room.hideTop) o.visible = !on;
   if (on) { orbit.dist = room.top.dist; orbit.pitch = 62; orbit.yaw = room.key === 'wash' ? 200 : 180; }
   else if (!instant) goStop(0);
@@ -232,20 +233,8 @@ function hover(e) {
   if (mobile || topView) return; const h = floorHit(e);
   const ok = h && room.walk(h.x, h.z); ringM.visible = !!ok; if (ok) ringM.position.set(h.x, 0.01, h.z); dirty();
 }
-addEventListener('keydown', (e) => { if (e.target.tagName === 'SELECT') return; keys.add(e.code); hideHint(); });
+addEventListener('keydown', (e) => { keys.add(e.code); hideHint(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
-
-// mobile joystick
-const joy = $('joystick'), knob = $('knob'); let joyV = null;
-if (mobile) {
-  joy.hidden = false;
-  const jr = () => joy.getBoundingClientRect();
-  joy.addEventListener('pointerdown', (e) => { joy.setPointerCapture(e.pointerId); joyMove(e); hideHint(); });
-  joy.addEventListener('pointermove', (e) => { if (joyV) joyMove(e); });
-  const end = () => { joyV = null; knob.style.transform = ''; };
-  joy.addEventListener('pointerup', end); joy.addEventListener('pointercancel', end);
-  function joyMove(e) { const r = jr(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let dx = e.clientX - cx, dy = e.clientY - cy; const m = Math.hypot(dx, dy), R = r.width / 2 - 18; if (m > R) { dx *= R / m; dy *= R / m; } knob.style.transform = `translate(${dx}px,${dy}px)`; joyV = { x: dx / R, y: dy / R }; }
-}
 
 function hideHint() { $('hint').hidden = true; }
 
@@ -266,7 +255,6 @@ function frame() {
     if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1; if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1;
     if (keys.has('KeyA')) s -= 1; if (keys.has('KeyD')) s += 1;
     if (keys.has('ArrowLeft')) t += 1; if (keys.has('ArrowRight')) t -= 1;
-    if (joyV) { f -= joyV.y; s += joyV.x; }
     if (t) { yaw += t * 90 * dt; moving = true; }
     if (f || s) {
       const d = dirVec(), r = new T.Vector3(-d.z, 0, d.x), sp = 2.2 * dt;
@@ -280,13 +268,13 @@ function frame() {
   dirtyFlag = false;
   if (composer) composer.render(); else renderer.render(scene, camera);
   // adaptive resolution on phones
-  if (mobile && moving) { acc += dt; frames++; if (frames >= 30) { const ft = acc / frames; if (ft > 0.028 && dpr > 0.85) { dpr -= 0.15; renderer.setPixelRatio(dpr); slow++; } else if (ft < 0.017 && dpr < Math.min(devicePixelRatio, 1.5) && slow < 3) { dpr += 0.1; renderer.setPixelRatio(dpr); } frames = 0; acc = 0; } }
+  if (mobile && (moving || drag)) { acc += dt; frames++; if (frames >= 30) { const ft = acc / frames; if (ft > 0.028 && dpr > 1.05) { dpr -= 0.15; renderer.setPixelRatio(dpr); slow++; } else if (ft < 0.017 && dpr < Math.min(devicePixelRatio, 1.5) && slow < 3) { dpr += 0.1; renderer.setPixelRatio(dpr); } frames = 0; acc = 0; } }
 }
 
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer?.setSize(innerWidth, innerHeight);
-  reflRT.setSize(Math.round(innerWidth * (mobile ? 0.4 : 0.7)), Math.round(innerHeight * (mobile ? 0.4 : 0.7)));
+  reflRT.setSize(Math.round(innerWidth * (mobile ? 0.75 : 0.7)), Math.round(innerHeight * (mobile ? 0.75 : 0.7)));
   dirty();
 });
 
@@ -294,8 +282,11 @@ addEventListener('resize', () => {
 document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => switchRoom(b.dataset.room)));
 $('prev').onclick = () => setDesign(room.design - 1);
 $('next').onclick = () => setDesign(room.design + 1);
-$('view').onclick = () => setTop(!topView);
-$('places').onchange = (e) => { if (e.target.value !== '') goStop(+e.target.value); e.target.value = ''; };
+const pbtn = $('places-btn');
+function closeMenu() { $('places').hidden = true; pbtn.setAttribute('aria-expanded', 'false'); }
+pbtn.onclick = (e) => { e.stopPropagation(); const open = $('places').hidden; $('places').hidden = !open; pbtn.setAttribute('aria-expanded', String(open)); hideHint(); };
+addEventListener('pointerdown', (e) => { if (!$('places-wrap').contains(e.target)) closeMenu(); });
+addEventListener('keydown', (e) => { if (e.code === 'Escape') closeMenu(); });
 $('toggle-panel').onclick = () => document.body.classList.toggle('panel-min');
 addEventListener('keydown', (e) => { if (e.code === 'BracketRight' || e.code === 'KeyE') setDesign(room.design + 1); if (e.code === 'BracketLeft' || e.code === 'KeyQ') setDesign(room.design - 1); });
 if (mobile) document.body.classList.add('touch');
@@ -311,4 +302,5 @@ switchRoom(Q.get('room') === 'park' ? 'park' : 'wash').then(() => {
   if (!sessionStorage.getItem('hint')) { $('hint').hidden = false; sessionStorage.setItem('hint', '1'); setTimeout(hideHint, 9000); }
 });
 frame();
-window.__app = { get room() { return room; }, dirty, captureEnv, applyCam: () => applyCam(), get yaw() { return yaw; }, set yaw(v) { yaw = v; }, set pitch(v) { pitch = v; }, reflector, setDesign, switchRoom, setTop, goStop, camera, renderer };
+const bench = (n = 20) => { const gl = renderer.getContext(), px = new Uint8Array(4); renderer.render(scene, camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t = performance.now(); for (let i = 0; i < n; i++) { renderer.render(scene, camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } return { ms: +((performance.now() - t) / n).toFixed(1), calls: renderer.info.render.calls, tris: renderer.info.render.triangles, dpr: renderer.getPixelRatio() }; };
+window.__app = { bench, scene, get room() { return room; }, dirty, captureEnv, applyCam: () => applyCam(), get yaw() { return yaw; }, set yaw(v) { yaw = v; }, set pitch(v) { pitch = v; }, reflector, setDesign, switchRoom, setTop, goStop, camera, renderer };

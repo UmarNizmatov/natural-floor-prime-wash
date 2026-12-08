@@ -63,6 +63,28 @@ float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 *
 float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++){ s += a * vn(p); p = p * 2.03 + 11.7; a *= 0.5; } return s; }
 `;
 
+// Static noise used on every floor pixel, computed once into a tiling texture instead of per frame.
+// R: 5-octave value-noise fbm, 10 cells per tile (sampled at world * 0.13, tile about 7.7 m).
+// G: single-octave value noise, 9 cells per 1 m tile (roughness jitter).
+let noiseTex = null;
+function floorNoise() {
+  if (noiseTex) return noiseTex;
+  const S = 512, data = new Uint8Array(S * S * 4);
+  const lat = (n, seed) => { const a = new Float32Array(n * n); let x = seed; for (let i = 0; i < a.length; i++) { x = (x * 1664525 + 1013904223) >>> 0; a[i] = x / 4294967296; } return a; };
+  const vn = (g, n, u, v) => { const x = u * n, y = v * n, i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
+    const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy), i0 = i % n, j0 = j % n, i1 = (i0 + 1) % n, j1 = (j0 + 1) % n;
+    const a = g[j0 * n + i0], b = g[j0 * n + i1], c = g[j1 * n + i0], d = g[j1 * n + i1];
+    return (a + (b - a) * sx) + ((c + (d - c) * sx) - (a + (b - a) * sx)) * sy; };
+  const oct = [10, 20, 40, 80, 160].map((n, k) => ({ n, g: lat(n, 7 + k * 101), w: 0.5 / 2 ** k })), g9 = lat(9, 991);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const u = x / S, v = y / S; let f = 0; for (const o of oct) f += o.w * vn(o.g, o.n, u, v);
+    const i = (y * S + x) * 4; data[i] = Math.round(f * 255); data[i + 1] = Math.round(vn(g9, 9, u, v) * 255); data[i + 3] = 255;
+  }
+  noiseTex = new T.DataTexture(data, S, S); noiseTex.wrapS = noiseTex.wrapT = T.RepeatWrapping;
+  noiseTex.magFilter = T.LinearFilter; noiseTex.minFilter = T.LinearMipmapLinearFilter; noiseTex.generateMipmaps = true; noiseTex.needsUpdate = true;
+  return noiseTex;
+}
+
 export function makeFloorMaterial(painter, tube, opts) {
   const colorTex = new T.CanvasTexture(painter.color); colorTex.colorSpace = T.SRGBColorSpace;
   const maskTex = new T.CanvasTexture(painter.mask); maskTex.colorSpace = T.NoColorSpace;
@@ -73,7 +95,7 @@ export function makeFloorMaterial(painter, tube, opts) {
     uFl0: { value: new T.Color() }, uFl1: { value: new T.Color() }, uFl2: { value: new T.Color() }, uFl3: { value: new T.Color() },
     uFlSize: { value: 0.006 }, uFlDens: { value: 0.4 }, uFlMix: { value: 1 },
     uMetC: { value: new T.Color() }, uMetScale: { value: 0.6 }, uMetAmt: { value: 0.0 },
-    uMicro: { value: 0.03 },
+    uMicro: { value: 0.03 }, tNoise: { value: floorNoise() },
   };
   const mat = new T.MeshStandardMaterial({ map: colorTex, roughness: 1, metalness: 0, vertexColors: true, envMapIntensity: 0.55 });
   const extra = (sh) => {
@@ -83,7 +105,7 @@ export function makeFloorMaterial(painter, tube, opts) {
       .replace('#include <project_vertex>', '#include <project_vertex>\n{ vec4 fw = modelMatrix * vec4(transformed, 1.0); vW = fw.xz; vRefl = uTexMat * uReflInv * fw; }');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
-uniform sampler2D tMask, tReflect; uniform float uReflK, uHasRefl, uFlSize, uFlDens, uFlMix, uMetScale, uMetAmt, uMicro;
+uniform sampler2D tMask, tReflect, tNoise; uniform float uReflK, uHasRefl, uFlSize, uFlDens, uFlMix, uMetScale, uMetAmt, uMicro;
 uniform vec3 uFl0, uFl1, uFl2, uFl3, uMetC; varying vec4 vRefl; varying vec2 vW;
 vec4 fmask; float metalM;
 ${GLSL_NOISE}`)
@@ -118,9 +140,9 @@ if (fmask.r > 0.01) {
   diffuseColor.rgb = mix(diffuseColor.rgb, fc, best * fmask.r * uFlMix);
 }
 // micro variation so big plain areas are not CG-flat
-diffuseColor.rgb *= 1.0 + (fbm(vW * 1.3) - 0.5) * uMicro * 2.0;`)
+diffuseColor.rgb *= 1.0 + (texture2D(tNoise, vW * 0.13).r - 0.5) * uMicro * 2.0;`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-roughnessFactor = mix(0.78, 0.07, fmask.g) + (vn(vW * 9.0) - 0.5) * 0.05 - metalM * 0.03;`)
+roughnessFactor = mix(0.78, 0.07, fmask.g) + (texture2D(tNoise, vW).g - 0.5) * 0.05 - metalM * 0.03;`)
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = metalM * 0.55;')
       .replace('#include <opaque_fragment>', `
 if (uHasRefl > 0.5) {

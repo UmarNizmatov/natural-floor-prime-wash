@@ -82,7 +82,7 @@ export function buildParking(ctx) {
 
   // fluorescent fixtures
   const body = new T.BoxGeometry(1.25, 0.06, 0.14), lens = new T.BoxGeometry(1.2, 0.02, 0.09);
-  const bodyM = tube.patch(new T.MeshStandardMaterial({ color: 0xdedfe0, roughness: 0.5 }));
+  const bodyM = tube.patch(new T.MeshStandardMaterial({ color: 0xdedfe0, roughness: 0.5 }), null, true);
   const lensM = new T.MeshBasicMaterial({ color: new T.Color(0xfff6ea).multiplyScalar(ctx.mobile ? 1.5 : 3) });
   const bi = new T.InstancedMesh(body, bodyM, tubes.length), li = new T.InstancedMesh(lens, lensM, tubes.length), mx = new T.Matrix4();
   tubes.forEach((t, i) => { bi.setMatrixAt(i, mx.makeTranslation((t.a[0] + t.b[0]) / 2, H - 0.03, t.a[2])); li.setMatrixAt(i, mx.makeTranslation((t.a[0] + t.b[0]) / 2, H - 0.07, t.a[2])); });
